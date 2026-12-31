@@ -34,7 +34,7 @@
 | 双臂布局与运动学 | 左右对称双 6-DOF 机械臂（对称面 `Y = 200 mm`，臂根间距 `629.168 mm`），每臂配 2 自由度平行夹爪 | [任务与设计依据](01_project/design_basis/README.md) |
 | 动力学参考系与模型 | MJCF 自由基座 `CUBE_WORLD`（`T_I_C`）；URDF 根连杆 `CUBE_R2`；21 刚体惯性等价与 20 份显示 STL | [模型与参考工况](20_engineering/dynamics/README.md) |
 | 轻量动力学与轨迹包 | Release `s29-r-dynamics-r1`（35 份模型/STL/双轮轨迹 + `INVENTORY.csv`，解压即跑复现程序） | [下载动力学数据包](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/releases/tag/s29-r-dynamics-r1) |
-| 整星原生装配（`B2_MOTION.zip`） | SolidWorks 2024：`B2_S29_MOTION.SLDASM`（1 总装、176 子装配、1,770 零件含 `AX_B2.SLDPRT`） | [装配与配合说明](20_engineering/solidworks/README.md) |
+| 整星原生装配（`B2_MOTION.zip`） | SolidWorks 2024：`B2_S29_MOTION.SLDASM`（1 总装、176 子装配、1,770 零件含 `AX_B2.SLDPRT`；展开翼展 `3,562 mm`） | [机械总体与 32 分系统 BOM](20_engineering/solidworks/MECHANICAL_DESIGN_OVERVIEW_CN.md) · [装配说明](20_engineering/solidworks/README.md) |
 | 工件交接装配（`B2_HANDOFF.zip`） | SolidWorks 2024：`B2_HANDOFF.SLDASM`（1 总装、63 子装配、497 零件，独立解压，560 个同名共享件） | [装配与配合说明](20_engineering/solidworks/README.md) |
 | 名义连续双周期任务 | 连续两轮取件 → 插装 → 保持 → 退出 → 返座 → 回停（`4,713,424` 步，回放采样 `11,787` 行） | [参考回放核对](10_research/validation/README.md) |
 
@@ -95,7 +95,7 @@ dual-arm-servicing-spacecraft/
 | 研究目标 | 入口 |
 |---|---|
 | 了解自由漂浮动力学与姿态控制研究主线 | [研究首页](10_research/README.md) · [总体设计](10_research/spacecraft_design/README.md) · [动力学建模](10_research/dynamics/README.md) · [控制对照](10_research/control/README.md) |
-| 查看工程输入、SolidWorks 配置及交付摘要 | [工程目录](20_engineering/README.md) · [SolidWorks 装配](20_engineering/solidworks/README.md) · [动力学输入](20_engineering/dynamics/README.md) · [交付校验](20_engineering/verification/README.md) |
+| 查看机械总体设计、32 分系统 BOM、工程输入及 SolidWorks 配置 | [机械总体与 BOM 说明](20_engineering/solidworks/MECHANICAL_DESIGN_OVERVIEW_CN.md) · [分系统 BOM CSV](20_engineering/solidworks/subsystem_bom_summary.csv) · [SolidWorks 装配](20_engineering/solidworks/README.md) · [动力学输入](20_engineering/dynamics/README.md) · [交付校验](20_engineering/verification/README.md) |
 | 检索空间机器人与航天器设计分类文献与 BibTeX | [文献导读首页](50_literature/README.md) · [BibTeX 题录](50_literature/catalog/references.bib) · [阅读指南](50_literature/catalog/reading_guide.csv) |
 | 核对回放峰值、运行双臂运动学与自由漂浮演示 | [参考回放核对](10_research/validation/README.md) · [研究工具箱](70_tools/README.md) · [自由漂浮演示](70_tools/free_floating_demo.py) |
 | 核对第三方对照软件与硬件来源 | [第三方来源说明](80_third_party/README.md) · [来源清单](80_third_party/sources.csv) |
