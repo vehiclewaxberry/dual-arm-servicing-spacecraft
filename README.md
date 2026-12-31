@@ -94,10 +94,10 @@ dual-arm-servicing-spacecraft/
 
 | 研究目标 | 入口 |
 |---|---|
-| 了解自由漂浮动力学、刚柔耦合求解器与姿态控制研究主线 | [研究首页](10_research/README.md) · [总体设计](10_research/spacecraft_design/README.md) · [动力学建模](10_research/dynamics/README.md) · [耦合求解器（Python/MATLAB）](10_research/dynamics/coupled_solver/README.md) · [控制对照](10_research/control/README.md) |
+| 了解自由漂浮动力学、刚柔耦合求解器、销孔插装与超大型空间桁架组装研究 | [研究首页](10_research/README.md) · [总体设计](10_research/spacecraft_design/README.md) · [动力学建模](10_research/dynamics/README.md) · [耦合求解器（Python/MATLAB）](10_research/dynamics/coupled_solver/README.md) · [控制对照](10_research/control/README.md) · [论文一：销孔插装九格基线](10_research/control/paper1/README_CN.md) · [论文二：10 m 级超大型桁架组装 Topo-VLW](10_research/control/paper2_megatruss_vlw/README_CN.md) |
 | 查看机械总体设计、32 分系统 BOM、工程输入及 SolidWorks 配置 | [机械总体与 BOM 说明](20_engineering/solidworks/MECHANICAL_DESIGN_OVERVIEW_CN.md) · [分系统 BOM CSV](20_engineering/solidworks/subsystem_bom_summary.csv) · [SolidWorks 装配](20_engineering/solidworks/README.md) · [动力学输入](20_engineering/dynamics/README.md) · [交付校验](20_engineering/verification/README.md) |
 | 检索空间机器人与航天器设计分类文献与 BibTeX | [文献导读首页](50_literature/README.md) · [BibTeX 题录](50_literature/catalog/references.bib) · [阅读指南](50_literature/catalog/reading_guide.csv) |
-| 核对回放峰值、运行双臂运动学与自由漂浮演示 | [参考回放核对](10_research/validation/README.md) · [研究工具箱](70_tools/README.md) · [自由漂浮演示](70_tools/free_floating_demo.py) |
+| 核对回放峰值、双周期补充复验、双臂运动学与冷盘结果晋升工具 | [参考回放与双周期复验](10_research/validation/README.md) · [研究工具箱](70_tools/README.md) · [自由漂浮演示](70_tools/free_floating_demo.py) · [冷盘计算筛选晋升](70_tools/promote_f_compute_results.py) |
 | 核对第三方对照软件与硬件来源 | [第三方来源说明](80_third_party/README.md) · [来源清单](80_third_party/sources.csv) |
 
 ---
@@ -172,8 +172,8 @@ python -B 70_tools/free_floating_demo.py --root S29/00_CURRENT --duration 25.0
 | 核验层面 | 当前已证实内容 | 尚未闭合 / 不得外推的范围 |
 |---|---|---|
 | 名义连续双周期任务 | 同一主机连续完成两轮取件、插装、保持、退出、返座与回停，原记录 14 项主判据通过（回放姿态峰值见 [reference_peaks.csv](10_research/validation/reference_peaks.csv)） | 两轮名义仿真不构成任务可靠性统计，也不代表任意扰动或非合作目标捕获均可通过 |
-| 接触与间隙几何 | 局部刚体试装给出可同时容纳双销与后板的无交体姿态（360 组试装验证）；停放态与作业起始态静检零正体积刚性重叠 | 受力返座原始记录仍有腕部销槽微小弹性接触交体；新轨迹的整星全对连续间隙（`fresh_j16`）尚未重新全量判定 |
-| 控制时序与断电 | 原记录完成两轮到位确认与回停上锁 | 到位确认后延时 5 秒断电的接口要求尚未满足 |
+| 接触与间隙几何 | 局部刚体试装给出可同时容纳双销与后板的无交体姿态（360 组试装验证）；停放态与作业起始态静检零正体积刚性重叠；派生组（`129`，见 [`s29r_closure_verification.json`](10_research/validation/s29r_closure_verification.json)）动作对齐后腕销边缘 27 个原超线采样点交体均为 `0 mm³` | 原交付记录直接套入未变形实体仍有微米级边缘交体；对照组分站几何检查完成 `10 / 18` 站，A 臂线束与 `A6` 导向件抽查最小实算间隙 `5.9475 mm`（低于 `6 mm` 约 `0.0525 mm`），未宣称全轨迹公差无干涉 |
+| 控制时序与断电 | 原记录完成两轮到位确认与回停上锁；派生复验组（`129`）验证两轮回停断电前连续 `5.000 s`（`20,000` 拍）零驱动联锁与三轨回充（`225.28 Wh`） | 派生复验改动未回写冻结交付包（`105`），独立硬件锁紧传感缺少实物标定依据 |
 | 实物与空间环境 | 已完成数字样机设计与原生装配逐件哈希核验 | 尚未开展制造公差实测、实物总装装调、力学/热真空环境试验或飞行鉴定，无加工图集（`.SLDDRW`） |
 
 资料管理规范见 [01_project/governance/README.md](01_project/governance/README.md)（早期 12U 单臂阶段精简归档另存于标签 [`archive/legacy-12u-202609`](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/tree/archive/legacy-12u-202609)，与现行 `S29-R` 平台参数相互独立）。

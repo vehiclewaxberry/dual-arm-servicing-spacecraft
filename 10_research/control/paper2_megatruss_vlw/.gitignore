@@ -1,0 +1,13 @@
+# Process computation outputs live on F:/OrbitalTruss_VLW_Compute (or local_process_outputs/)
+local_process_outputs/
+data/
+checkpoints/
+renders/
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.mp4
+__pycache__/

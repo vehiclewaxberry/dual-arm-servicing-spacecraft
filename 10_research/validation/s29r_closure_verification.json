@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "configuration": "S29-R",
+  "sealed_at": "2026-12-31T20:55:34+09:00",
+  "mass_predicted_kg": 68.41369504363902,
+  "mass_basic_kg": 59.502782985902684,
+  "comparison": {
+    "reference_delivery_105": {
+      "role": "Frozen reference baseline trajectory (s29-r-dynamics-r1)",
+      "control_steps": 4713424,
+      "nominal_gates_passed": 14,
+      "nominal_gates_total": 14,
+      "cycle1_duration_s": 595.551,
+      "cycle2_duration_s": 1191.941,
+      "cycle1_min_hold_depth_mm": 12.046889,
+      "cycle2_min_hold_depth_mm": 12.046497,
+      "hold_samples_total": 480000,
+      "hold_samples_below_12mm": 0,
+      "post_3orbit_recharge_wh": 225.336,
+      "note": "Rigid undeformed CAD replay had 27 sampled wrist-pin edge overlap points and lacked 5s pre-poweroff zero-drive dwell."
+    },
+    "supplementary_closure_129": {
+      "role": "Derived wrist-pin edge contact & 5s zero-drive relay verification",
+      "control_steps": 4765604,
+      "integration_steps": 4809014,
+      "nominal_gates_passed": 14,
+      "nominal_gates_total": 14,
+      "cycle1_duration_s": 595.651,
+      "cycle2_duration_s": 1191.401,
+      "cycle1_min_hold_depth_mm": 12.049334,
+      "cycle2_min_hold_depth_mm": 12.049559,
+      "hold_samples_total": 480000,
+      "hold_samples_below_12mm": 0,
+      "cycle1_min_shoulder_contacts": 3,
+      "cycle2_min_shoulder_contacts": 9,
+      "cycle1_pre_poweroff_zero_drive_s": 5.0,
+      "cycle1_pre_poweroff_zero_drive_steps": 20000,
+      "cycle2_pre_poweroff_zero_drive_s": 5.0,
+      "cycle2_pre_poweroff_zero_drive_steps": 20000,
+      "cycle1_post_park_energy_wh": 133.159,
+      "cycle2_post_park_energy_wh": 109.02,
+      "post_3orbit_recharge_wh": 225.2781,
+      "cycle1_peak_ang_mom_drift_nms": 2.4537e-08,
+      "cycle2_peak_ang_mom_drift_nms": 5.0764e-08,
+      "ang_mom_allow_nms": 1.6451e-07,
+      "sampled_wrist_edge_points_checked": 27,
+      "sampled_wrist_edge_max_overlap_mm3": 0.0
+    }
+  },
+  "scope_boundaries": {
+    "engineering_gate_ledger": {
+      "compliant": 14,
+      "partially_verified": 11,
+      "not_yet_met": 9,
+      "report_only": 3
+    },
+    "harness_a6_guide_sampled_clearance_mm": 5.947476,
+    "harness_nominal_target_clearance_mm": 6.0,
+    "full_station_pair_checks_completed": "10/18 (13,969,560 pairs evaluated in control group 127)",
+    "hardware_or_flight_release": false
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "training_history": {
+    "Topo-VLW": [
+      {
+        "epoch": 1,
+        "train_total": 11.53093,
+        "val_total": 3.35295,
+        "val_action_loss": 0.13798,
+        "val_wm_state_mse": 0.12174,
+        "val_mom_loss": 3.704746
+      },
+      {
+        "epoch": 15,
+        "train_total": 0.17756,
+        "val_total": 0.35022,
+        "val_action_loss": 0.0327,
+        "val_wm_state_mse": 0.02477,
+        "val_mom_loss": 0.312066
+      },
+      {
+        "epoch": 30,
+        "train_total": 0.09868,
+        "val_total": 0.2531,
+        "val_action_loss": 0.0235,
+        "val_wm_state_mse": 0.01603,
+        "val_mom_loss": 0.230125
+      },
+      {
+        "epoch": 45,
+        "train_total": 0.06633,
+        "val_total": 0.22239,
+        "val_action_loss": 0.01609,
+        "val_wm_state_mse": 0.01177,
+        "val_mom_loss": 0.22142
+      },
+      {
+        "epoch": 60,
+        "train_total": 0.05703,
+        "val_total": 0.21362,
+        "val_action_loss": 0.01359,
+        "val_wm_state_mse": 0.01093,
+        "val_mom_loss": 0.219711
+      }
+    ],
+    "Static-WorldVLA": [
+      {
+        "epoch": 1,
+        "train_total": 0.40429,
+        "val_total": 0.29169,
+        "val_action_loss": 0.12681,
+        "val_wm_state_mse": 0.047,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 15,
+        "train_total": 0.05443,
+        "val_total": 0.05662,
+        "val_action_loss": 0.0216,
+        "val_wm_state_mse": 0.008,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 30,
+        "train_total": 0.03854,
+        "val_total": 0.04112,
+        "val_action_loss": 0.01474,
+        "val_wm_state_mse": 0.00508,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 45,
+        "train_total": 0.03201,
+        "val_total": 0.03426,
+        "val_action_loss": 0.0117,
+        "val_wm_state_mse": 0.00425,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 60,
+        "train_total": 0.02915,
+        "val_total": 0.03112,
+        "val_action_loss": 0.01011,
+        "val_wm_state_mse": 0.0038,
+        "val_mom_loss": 0.0
+      }
+    ],
+    "Flow-VLA": [
+      {
+        "epoch": 1,
+        "train_total": 0.15555,
+        "val_total": 0.11706,
+        "val_action_loss": 0.11706,
+        "val_wm_state_mse": 0.0,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 15,
+        "train_total": 0.02111,
+        "val_total": 0.02193,
+        "val_action_loss": 0.02193,
+        "val_wm_state_mse": 0.0,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 30,
+        "train_total": 0.01493,
+        "val_total": 0.01538,
+        "val_action_loss": 0.01538,
+        "val_wm_state_mse": 0.0,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 45,
+        "train_total": 0.0115,
+        "val_total": 0.01216,
+        "val_action_loss": 0.01216,
+        "val_wm_state_mse": 0.0,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 60,
+        "train_total": 0.0102,
+        "val_total": 0.01051,
+        "val_action_loss": 0.01051,
+        "val_wm_state_mse": 0.0,
+        "val_mom_loss": 0.0
+      }
+    ],
+    "BC-ACT": [
+      {
+        "epoch": 1,
+        "train_total": 0.15917,
+        "val_total": 0.09952,
+        "val_action_loss": 0.09952,
+        "val_wm_state_mse": 0.0,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 15,
+        "train_total": 0.01887,
+        "val_total": 0.01771,
+        "val_action_loss": 0.01771,
+        "val_wm_state_mse": 0.0,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 30,
+        "train_total": 0.01188,
+        "val_total": 0.01148,
+        "val_action_loss": 0.01148,
+        "val_wm_state_mse": 0.0,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 45,
+        "train_total": 0.00943,
+        "val_total": 0.00879,
+        "val_action_loss": 0.00879,
+        "val_wm_state_mse": 0.0,
+        "val_mom_loss": 0.0
+      },
+      {
+        "epoch": 60,
+        "train_total": 0.0088,
+        "val_total": 0.00814,
+        "val_action_loss": 0.00814,
+        "val_wm_state_mse": 0.0,
+        "val_mom_loss": 0.0
+      }
+    ]
+  },
+  "theorem1_wm_drift_by_strut": {
+    "Topo-VLW": {
+      "1": {
+        "pose_pred_rmse_mm": 54.807,
+        "momentum_violation_mNms": 30.5405,
+        "num_val_chunks": 282
+      },
+      "2": {
+        "pose_pred_rmse_mm": 48.857,
+        "momentum_violation_mNms": 30.712,
+        "num_val_chunks": 341
+      },
+      "3": {
+        "pose_pred_rmse_mm": 115.353,
+        "momentum_violation_mNms": 503.9536,
+        "num_val_chunks": 317
+      },
+      "4": {
+        "pose_pred_rmse_mm": 95.236,
+        "momentum_violation_mNms": 439.7264,
+        "num_val_chunks": 278
+      },
+      "5": {
+        "pose_pred_rmse_mm": 59.909,
+        "momentum_violation_mNms": 31.3852,
+        "num_val_chunks": 61
+      },
+      "6": {
+        "pose_pred_rmse_mm": 26.759,
+        "momentum_violation_mNms": 56.2295,
+        "num_val_chunks": 58
+      }
+    },
+    "Static-WorldVLA": {
+      "1": {
+        "pose_pred_rmse_mm": 54.978,
+        "momentum_violation_mNms": 390.9619,
+        "num_val_chunks": 282
+      },
+      "2": {
+        "pose_pred_rmse_mm": 61.64,
+        "momentum_violation_mNms": 414.609,
+        "num_val_chunks": 341
+      },
+      "3": {
+        "pose_pred_rmse_mm": 426.222,
+        "momentum_violation_mNms": 2357.9822,
+        "num_val_chunks": 317
+      },
+      "4": {
+        "pose_pred_rmse_mm": 457.331,
+        "momentum_violation_mNms": 2525.064,
+        "num_val_chunks": 278
+      },
+      "5": {
+        "pose_pred_rmse_mm": 155.571,
+        "momentum_violation_mNms": 1017.8651,
+        "num_val_chunks": 61
+      },
+      "6": {
+        "pose_pred_rmse_mm": 157.24,
+        "momentum_violation_mNms": 993.5895,
+        "num_val_chunks": 58
+      }
+    }
+  },
+  "gpu_device": "NVIDIA GeForce RTX 5070 Ti",
+  "train_chunks": 15040,
+  "val_chunks": 4003,
+  "training_wall_time_s": 114.77
+}
