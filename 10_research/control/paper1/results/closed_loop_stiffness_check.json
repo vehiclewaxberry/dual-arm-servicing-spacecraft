@@ -1,0 +1,113 @@
+{
+ "what": "触底 0.45 mm/s、压过头 0.3 mm 的算例换三档接触刚度",
+ "touchdown_speed_mm_s": 0.45,
+ "overtravel_mm": 0.3,
+ "frozen_assets_sha256": {
+  "B2_S29.xml": "fc36ccf09b3d0aabd9a5fde12ecc1669c9276134743eadb874670f2cbd7086e9",
+  "B2_S29_props.json": "c9ecc55fad5d89f8f6484c2792c33beffab471adac9c12bd41ff549a727ca015",
+  "REFERENCE_29.json": "d5884645a6343cfafb75a9318425a8e6bb04265f02014051f3e19cec69dcd8a9",
+  "JOINT_RANGES.csv": "7bcb3b56abb82a5fe2327ff8c252c6f600d62fe1492cb43151d9d9fce37ad773",
+  "POSES.csv": "54f678f2cab00e5e162a0c7baa62f08c670fe937455e57787deaf344e9c608a9",
+  "ACTUATOR_LIMITS.csv": "a974475b71663c4ab9f37e9cbf289aa3d3b4e14c7ef37154ac8d6d1813a27309",
+  "TRAJ_CYCLE1.csv": "bbfd731dd042813a1050cb8674a23b25fffc26133bf4b6ddf23f18d701ff5d17",
+  "TRAJ_CYCLE2.csv": "fad627d507439c7407c39acbc52abe91ba387aaeb81aeda003140336403cdf95"
+ },
+ "rows": [
+  {
+   "duration_s": 3.999999999999143,
+   "axial_max_N": 0.03661668671478886,
+   "radial_max_N": 0.0010260231160579298,
+   "axial_end_N": 0.007890674915517887,
+   "radial_end_N": 0.00013447949458103133,
+   "first_contact_s": 1.2490000000000008,
+   "features": [
+    "shoulder"
+   ],
+   "tracking_error_max_rad": 0.0014598046176235169,
+   "final_rel_pos_m": [
+    1.1134422166492186e-06,
+    -1.9396375185942727e-05,
+    -4.178424857892438e-06
+   ],
+   "lateral_max_inside_m": 4.324232632834427e-06,
+   "tilt_max_inside_deg": 0.05786055395045723,
+   "base_angle_max_rad": 0.0006684070518171378,
+   "momentum_drift_Nms": 1.0209479696355294e-15,
+   "wheel_torque_peak_Nm": 0.0013822564727188104,
+   "wheel_speed_peak_fraction": 0.03657611857019374,
+   "arm_torque_peak_Nm": 0.0027543301157122325,
+   "qp_deviation_max": 0.0,
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "contact_stiffness_N_m": 10000.0,
+   "contact_damping_Ns_m": 41.10960958218893,
+   "sim_step_s": 0.00025,
+   "wall_seconds": 33.7,
+   "tilt_end_deg": 0.05782703004600572
+  },
+  {
+   "duration_s": 3.999999999999143,
+   "axial_max_N": 0.11370224365343189,
+   "radial_max_N": 0.0025338686098660868,
+   "axial_end_N": 0.007912990117462744,
+   "radial_end_N": 0.00013299507980050828,
+   "first_contact_s": 1.2490000000000008,
+   "features": [
+    "shoulder"
+   ],
+   "tracking_error_max_rad": 0.0014627309519067433,
+   "final_rel_pos_m": [
+    1.1378348548918282e-06,
+    -2.0139947662645152e-05,
+    -4.246118869899451e-06
+   ],
+   "lateral_max_inside_m": 4.395929209430345e-06,
+   "tilt_max_inside_deg": 0.05794848767549595,
+   "base_angle_max_rad": 0.0006689783425503055,
+   "momentum_drift_Nms": 1.1269300179196452e-14,
+   "wheel_torque_peak_Nm": 0.0014072314141410191,
+   "wheel_speed_peak_fraction": 0.036613931533172044,
+   "arm_torque_peak_Nm": 0.0027611687633829975,
+   "qp_deviation_max": 0.0,
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "contact_stiffness_N_m": 100000.0,
+   "contact_damping_Ns_m": 130.0,
+   "sim_step_s": 0.00025,
+   "wall_seconds": 32.1,
+   "tilt_end_deg": 0.05792339899121661
+  },
+  {
+   "duration_s": 3.999999999997347,
+   "axial_max_N": 0.3580089697393262,
+   "radial_max_N": 0.004802749157674888,
+   "axial_end_N": 0.00791464609827032,
+   "radial_end_N": 0.0001249416956800128,
+   "first_contact_s": 1.2490000000004235,
+   "features": [
+    "shoulder"
+   ],
+   "tracking_error_max_rad": 0.001463531886365499,
+   "final_rel_pos_m": [
+    1.1214228859968145e-06,
+    -2.0215571327641957e-05,
+    -4.483768868357441e-06
+   ],
+   "lateral_max_inside_m": 4.621879764131558e-06,
+   "tilt_max_inside_deg": 0.057959379081883304,
+   "base_angle_max_rad": 0.0006689603552864462,
+   "momentum_drift_Nms": 8.566172109589224e-16,
+   "wheel_torque_peak_Nm": 0.0014155016601502181,
+   "wheel_speed_peak_fraction": 0.03662350831946328,
+   "arm_torque_peak_Nm": 0.0027603709479724703,
+   "qp_deviation_max": 0.0,
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "contact_stiffness_N_m": 1000000.0,
+   "contact_damping_Ns_m": 411.0960958218893,
+   "sim_step_s": 5e-05,
+   "wall_seconds": 130.7,
+   "tilt_end_deg": 0.05793602940708558
+  }
+ ]
+}
