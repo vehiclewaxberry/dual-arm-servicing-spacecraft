@@ -12,7 +12,7 @@ from rotations import from_rpy, from_quat
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / 'data'
-SRC = HERE.parent / '01_project' / 'model_inputs' / 'parameters'
+SRC = HERE.parents[2] / '01_project' / 'model_inputs' / 'parameters'
 
 
 def read_rows(path):

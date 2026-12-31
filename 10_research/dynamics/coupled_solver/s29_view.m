@@ -11,7 +11,7 @@ function [t,Y,P,G] = s29_view(mode,dof)
 % G(3,N) 为整星质心。所有绝对位置、线速度和角速度均以惯性系分量表示。
 % 坐标单位 m，角度 rad，质量 kg，惯量 kg m^2。角度变化仅在绘图时换成度。
 % 数据源 vehiclewaxberry/dual-arm-servicing-spacecraft，S29-R PREDICTED
-% 5521ffe8fec804c7f9d216da514689ab58c95a62，数据按该仓库许可作本地学术验证。
+% （由 01_project/model_inputs/parameters/ 下 13 份冻结参数提取），按本仓库许可作学术验证。
 
 if nargin<1, mode='play'; end
 if nargin<2, dof=18; end

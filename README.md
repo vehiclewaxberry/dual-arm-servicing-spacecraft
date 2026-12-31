@@ -70,7 +70,7 @@
 ```text
 dual-arm-servicing-spacecraft/
 ├── 01_project/        # 研究范围、任务与设计依据、S29-R 模型输入清单（35 份 SHA-256）、资料治理规范
-├── 10_research/       # 总体设计、自由漂浮动力学、分阶段控制对照、参考回放峰值核对程序
+├── 10_research/       # 总体设计、自由漂浮刚体/刚柔耦合求解器、分阶段控制对照、参考回放核对程序
 ├── 20_engineering/    # SolidWorks 装配与配置指南、动力学工程输入、压缩包只读校验工具
 ├── 50_literature/     # 空间机器人/总体设计/动力学/控制/验证分类文献导读与 BibTeX 题录（51 篇）
 ├── 70_tools/          # 分段回放、双臂运动学、位姿出图、自由漂浮演示基准、非支配比较及单元测试
@@ -94,7 +94,7 @@ dual-arm-servicing-spacecraft/
 
 | 研究目标 | 入口 |
 |---|---|
-| 了解自由漂浮动力学与姿态控制研究主线 | [研究首页](10_research/README.md) · [总体设计](10_research/spacecraft_design/README.md) · [动力学建模](10_research/dynamics/README.md) · [控制对照](10_research/control/README.md) |
+| 了解自由漂浮动力学、刚柔耦合求解器与姿态控制研究主线 | [研究首页](10_research/README.md) · [总体设计](10_research/spacecraft_design/README.md) · [动力学建模](10_research/dynamics/README.md) · [耦合求解器（Python/MATLAB）](10_research/dynamics/coupled_solver/README.md) · [控制对照](10_research/control/README.md) |
 | 查看机械总体设计、32 分系统 BOM、工程输入及 SolidWorks 配置 | [机械总体与 BOM 说明](20_engineering/solidworks/MECHANICAL_DESIGN_OVERVIEW_CN.md) · [分系统 BOM CSV](20_engineering/solidworks/subsystem_bom_summary.csv) · [SolidWorks 装配](20_engineering/solidworks/README.md) · [动力学输入](20_engineering/dynamics/README.md) · [交付校验](20_engineering/verification/README.md) |
 | 检索空间机器人与航天器设计分类文献与 BibTeX | [文献导读首页](50_literature/README.md) · [BibTeX 题录](50_literature/catalog/references.bib) · [阅读指南](50_literature/catalog/reading_guide.csv) |
 | 核对回放峰值、运行双臂运动学与自由漂浮演示 | [参考回放核对](10_research/validation/README.md) · [研究工具箱](70_tools/README.md) · [自由漂浮演示](70_tools/free_floating_demo.py) |

@@ -34,7 +34,7 @@ def check_tables(tier, m, c, I, cad):
         else:
             require(dG < 0.05 and rel < 5.e-4, 'SVC00 超过上游回归检查界限')
     # 若本机有作者总表，额外校验全部姿态的 13 个数值列。公示质心单位是 mm。
-    source = OUT.parent.parent/'01_project'/'model_inputs'/'spacecraft_dynamics_summary.csv'
+    source = OUT.parents[3]/'01_project'/'model_inputs'/'spacecraft_dynamics_summary.csv'
     if source.exists():
         with source.open(encoding='utf-8-sig', newline='') as f:
             ref_rows = [row for row in csv.reader(f)

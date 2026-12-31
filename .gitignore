@@ -24,5 +24,9 @@ __pycache__/
 *.sqlite
 data/datasets/
 70_tools/local_outputs/
+10_research/dynamics/coupled_solver/data/
+10_research/dynamics/coupled_solver/results/
+10_research/dynamics/coupled_solver/S29_*.png
+10_research/dynamics/coupled_solver/S29_*.mp4
 S29/
 B2_S29R/

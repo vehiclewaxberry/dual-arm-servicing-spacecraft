@@ -35,6 +35,7 @@ $$
 - 同一集合内的抓持力和座面接触力成对计入。在双臂自持互插装配中，两工件均由本星夹持，销孔接触力在整星系统内成对抵消为**内力**（不产生净外角冲量）；若扩展至星外独立漂浮结构装配，接触力转为**外力**，须单列外部角冲量对飞轮动量包络的影响。固定基座对照还要计入支座反力矩。
 - 每一段对照 $H_O(t)-H_O(t_0)$ 与同段外力矩对时间的积分。若存在冲量，计入对应的角冲量，避免与时程积分重复。地磁卸载等外力矩存在时，应报告收支残差。回放 CSV 缺少完整动量审计需要的各体状态和外载。
 - **直接取用整星与 21 刚体惯量参数**：各刚体的质量 $m_i$ 与局部质心及局部质心惯量 $I_i$ （标准张量定义 $I_{xy} = -\int xy\,\mathrm{d}m$ ）已直接收录于主分支 [内置参数目录](../../01_project/model_inputs/parameters/README.md)、[质量与惯量工程速查单](../../01_project/model_inputs/MASS_INERTIA_DATASHEET_CN.md) 与 [参数总表 CSV](../../01_project/model_inputs/spacecraft_dynamics_summary.csv)；任意关节角下的合成质心与惯量张量可由 [mass_inertia_calculator.py](../../70_tools/mass_inertia_calculator.py) 直接解算。
+- **独立解析多体与刚柔耦合求解器**：[coupled_solver/](coupled_solver/README.md) 提供零 MuJoCo 依赖的 Python / MATLAB 独立求解与验证套件，包含自由漂浮双臂刚体耦合方程（18/22 DOF，含基座消元广义惯量矩阵 $M_e, h_e$ ）以及面向 `S29-R` 3.55 m 四段展开太阳翼（`YOKE + P1–P3`、`Y-Z` 迎日面、面外沿 `+X` 拍动）的双向刚柔耦合模型（30/34 DOF），可与 [70_tools/free_floating_demo.py](../../70_tools/free_floating_demo.py) 形成双引擎交叉校验。
 
 ## 3. 接触段单独取数
 
