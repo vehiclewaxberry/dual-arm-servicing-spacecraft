@@ -1,0 +1,344 @@
+{
+ "what": "动态闭环（接触、观测层、安全层同在一个仿真里）的名义插装与触底算例",
+ "control_period_s": 0.001,
+ "sim_step_s": 0.00025,
+ "contact_law": {
+  "stiffness_N_m": 100000.0,
+  "damping_Ns_m": 130.0,
+  "mu": 0.16
+ },
+ "tracker": {
+  "gains": [
+   25.0,
+   10.0
+  ],
+  "attitude_gains": [
+   0.75,
+   3.0
+  ],
+  "note": "基线跟踪律，不是论文的控制器"
+ },
+ "s29_record": {
+  "Q7_insertion.axial_max_N": [
+   0.11152453431028121,
+   0.10349846003302261
+  ],
+  "Q7_insertion.radial_max_N": [
+   0.002648894502608678,
+   0.002402647697267057
+  ],
+  "Q8_hold.axial_max_N": [
+   0.02369512856153909,
+   0.024560247122680127
+  ],
+  "Q8_hold.radial_max_N": [
+   0.0012637438757196239,
+   0.0013271259842954596
+  ],
+  "speeds.Q7/ST16.peak_mm_s": [
+   0.4517237669904058,
+   0.4516887916666943
+  ],
+  "alignment.inside_mouth_offset_max_mm": [
+   0.011064770266385176,
+   0.012262178365721056
+  ],
+  "alignment.inside_tilt_max_deg": [
+   0.007501208171157486,
+   0.008118250663165119
+  ],
+  "hold.tilt_max_deg": [
+   0.005897645319587929,
+   0.006702855622145123
+  ],
+  "mu_run_input": 0.16
+ },
+ "frozen_assets_sha256": {
+  "B2_S29.xml": "fc36ccf09b3d0aabd9a5fde12ecc1669c9276134743eadb874670f2cbd7086e9",
+  "B2_S29_props.json": "c9ecc55fad5d89f8f6484c2792c33beffab471adac9c12bd41ff549a727ca015",
+  "REFERENCE_29.json": "d5884645a6343cfafb75a9318425a8e6bb04265f02014051f3e19cec69dcd8a9",
+  "JOINT_RANGES.csv": "7bcb3b56abb82a5fe2327ff8c252c6f600d62fe1492cb43151d9d9fce37ad773",
+  "POSES.csv": "54f678f2cab00e5e162a0c7baa62f08c670fe937455e57787deaf344e9c608a9",
+  "ACTUATOR_LIMITS.csv": "a974475b71663c4ab9f37e9cbf289aa3d3b4e14c7ef37154ac8d6d1813a27309",
+  "TRAJ_CYCLE1.csv": "bbfd731dd042813a1050cb8674a23b25fffc26133bf4b6ddf23f18d701ff5d17",
+  "TRAJ_CYCLE2.csv": "fad627d507439c7407c39acbc52abe91ba387aaeb81aeda003140336403cdf95"
+ },
+ "rows": [
+  {
+   "duration_s": 42.00000000010953,
+   "axial_max_N": 1.231643300646867e-07,
+   "radial_max_N": 9.1927192239128e-13,
+   "axial_end_N": 2.8454172290200806e-09,
+   "radial_end_N": 9.347959442002886e-14,
+   "first_contact_s": 40.95700000010455,
+   "features": [
+    "shoulder"
+   ],
+   "tracking_error_max_rad": 1.2967904894356508e-07,
+   "final_rel_pos_m": [
+    4.1987541221644165e-09,
+    -1.1988088299830224e-10,
+    -7.558115244776786e-10
+   ],
+   "lateral_max_inside_m": 4.266238066367834e-09,
+   "tilt_max_inside_deg": 3.435148518198604e-07,
+   "base_angle_max_rad": 1.83077290923029e-09,
+   "momentum_drift_Nms": 4.1267602123299764e-16,
+   "wheel_torque_peak_Nm": 0.0002674009935303829,
+   "wheel_speed_peak_fraction": 0.06761104970590301,
+   "arm_torque_peak_Nm": 0.00012913740859519311,
+   "qp_deviation_max": 0.0,
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "case": "N1 名义 40 s，理想传感器",
+   "wall_seconds": 111.1,
+   "tilt_end_deg": 3.435148518198604e-07,
+   "contact_point_radius_end_mm": 19.999999395071384,
+   "ft_force_seen_minus_true_rms_N": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "ft_force_true_end_N": {
+    "A": 2.860994375773913e-09,
+    "B": 2.827789553984992e-09
+   },
+   "ft_force_true_max_N": {
+    "A": 1.4553657998678113e-05,
+    "B": 0.00015972152688495473
+   },
+   "wheel_speed_peak_rpm": 338.0552485295151
+  },
+  {
+   "duration_s": 42.00000000010953,
+   "axial_max_N": 0.015179637772134665,
+   "radial_max_N": 0.0023006805239325938,
+   "axial_end_N": 0.0,
+   "radial_end_N": 0.0,
+   "first_contact_s": 38.730000000093916,
+   "features": [
+    "shoulder"
+   ],
+   "tracking_error_max_rad": 5.748300076036106e-05,
+   "final_rel_pos_m": [
+    2.5570107425210153e-05,
+    -4.946602426225688e-06,
+    -4.7843322584228964e-06
+   ],
+   "lateral_max_inside_m": 2.7138060797752114e-05,
+   "tilt_max_inside_deg": 0.004419885273386692,
+   "base_angle_max_rad": 0.0011133378994422106,
+   "momentum_drift_Nms": 3.405492950976087e-16,
+   "wheel_torque_peak_Nm": 0.00317789235586201,
+   "wheel_speed_peak_fraction": 0.06591696626875211,
+   "arm_torque_peak_Nm": 0.002190041496834601,
+   "qp_deviation_max": 0.0,
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "case": "N2 名义 40 s，占位传感器",
+   "wall_seconds": 92.9,
+   "tilt_end_deg": 0.0022891827257519627,
+   "contact_point_radius_end_mm": null,
+   "ft_force_seen_minus_true_rms_N": {
+    "A": 0.03213035440793697,
+    "B": 0.0581440491787882
+   },
+   "ft_force_true_end_N": {
+    "A": 0.0007833374674535607,
+    "B": 0.0019152873047584209
+   },
+   "ft_force_true_max_N": {
+    "A": 0.0057034379902726065,
+    "B": 0.0063126361594792475
+   },
+   "wheel_speed_peak_rpm": 329.5848313437606
+  },
+  {
+   "duration_s": 12.74999999999296,
+   "axial_max_N": 0.025293132985921167,
+   "radial_max_N": 0.00044696577104102515,
+   "axial_end_N": 0.007910745552195455,
+   "radial_end_N": 5.310445118299561e-05,
+   "first_contact_s": 5.624000000001128,
+   "features": [
+    "shoulder"
+   ],
+   "tracking_error_max_rad": 0.0014669997799597878,
+   "final_rel_pos_m": [
+    1.8584724066350589e-06,
+    -2.0129036860438987e-05,
+    -6.498909254026852e-06
+   ],
+   "lateral_max_inside_m": 6.7594187012123884e-06,
+   "tilt_max_inside_deg": 0.057901569333412714,
+   "base_angle_max_rad": 0.0016334576309252286,
+   "momentum_drift_Nms": 1.2260047143663e-16,
+   "wheel_torque_peak_Nm": 0.0005029341446506359,
+   "wheel_speed_peak_fraction": 0.033744263316956104,
+   "arm_torque_peak_Nm": 0.002439903227097752,
+   "qp_deviation_max": 0.0,
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "case": "T 触底 0.10 mm/s",
+   "wall_seconds": 88.7,
+   "tilt_end_deg": 0.05789207836752478,
+   "contact_point_radius_end_mm": 20.006748363039172,
+   "ft_force_seen_minus_true_rms_N": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "ft_force_true_end_N": {
+    "A": 0.00791115790996372,
+    "B": 0.007910745130028788
+   },
+   "ft_force_true_max_N": {
+    "A": 0.010946650459840798,
+    "B": 0.010063105392915302
+   },
+   "wheel_speed_peak_rpm": 168.7213165847805,
+   "touchdown_speed_nominal_mm_s": 0.1,
+   "overtravel_mm": 0.3,
+   "touchdown_speed_measured_mm_s": 0.09999753430856018
+  },
+  {
+   "duration_s": 6.000000000001587,
+   "axial_max_N": 0.06370607064861292,
+   "radial_max_N": 0.001414240726219496,
+   "axial_end_N": 0.007912221016080061,
+   "radial_end_N": 0.00010546245394499326,
+   "first_contact_s": 2.2490000000001134,
+   "features": [
+    "shoulder"
+   ],
+   "tracking_error_max_rad": 0.0014642059466627444,
+   "final_rel_pos_m": [
+    1.3548766523152622e-06,
+    -2.013644660806002e-05,
+    -5.022626382467088e-06
+   ],
+   "lateral_max_inside_m": 5.202159793859031e-06,
+   "tilt_max_inside_deg": 0.057925323507520464,
+   "base_angle_max_rad": 0.000916723513668398,
+   "momentum_drift_Nms": 2.6435474100633376e-16,
+   "wheel_torque_peak_Nm": 0.0008635493322828559,
+   "wheel_speed_peak_fraction": 0.03661798546767169,
+   "arm_torque_peak_Nm": 0.0025296687224656248,
+   "qp_deviation_max": 0.0,
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "case": "T 触底 0.25 mm/s",
+   "wall_seconds": 43.8,
+   "tilt_end_deg": 0.057913347460400284,
+   "contact_point_radius_end_mm": 20.005189275815194,
+   "ft_force_seen_minus_true_rms_N": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "ft_force_true_end_N": {
+    "A": 0.00791119146640634,
+    "B": 0.007914660431689905
+   },
+   "ft_force_true_max_N": {
+    "A": 0.02754650884975721,
+    "B": 0.02539185995314877
+   },
+   "wheel_speed_peak_rpm": 183.08992733835848,
+   "touchdown_speed_nominal_mm_s": 0.25,
+   "overtravel_mm": 0.3,
+   "touchdown_speed_measured_mm_s": 0.2499677838330161
+  },
+  {
+   "duration_s": 3.999999999999143,
+   "axial_max_N": 0.11370224365343189,
+   "radial_max_N": 0.0025338686098660868,
+   "axial_end_N": 0.007912990117462744,
+   "radial_end_N": 0.00013299507980050828,
+   "first_contact_s": 1.2490000000000008,
+   "features": [
+    "shoulder"
+   ],
+   "tracking_error_max_rad": 0.0014627309519067433,
+   "final_rel_pos_m": [
+    1.1378348548918282e-06,
+    -2.0139947662645152e-05,
+    -4.246118869899451e-06
+   ],
+   "lateral_max_inside_m": 4.395929209430345e-06,
+   "tilt_max_inside_deg": 0.05794848767549595,
+   "base_angle_max_rad": 0.0006689783425503055,
+   "momentum_drift_Nms": 1.1269300179196452e-14,
+   "wheel_torque_peak_Nm": 0.0014072314141410191,
+   "wheel_speed_peak_fraction": 0.036613931533172044,
+   "arm_torque_peak_Nm": 0.0027611687633829975,
+   "qp_deviation_max": 0.0,
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "case": "T 触底 0.45 mm/s",
+   "wall_seconds": 30.6,
+   "tilt_end_deg": 0.05792339899121661,
+   "contact_point_radius_end_mm": 20.004383124400125,
+   "ft_force_seen_minus_true_rms_N": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "ft_force_true_end_N": {
+    "A": 0.007911690721090058,
+    "B": 0.007916541508906801
+   },
+   "ft_force_true_max_N": {
+    "A": 0.04922421286790858,
+    "B": 0.04541843725024288
+   },
+   "wheel_speed_peak_rpm": 183.0696576658602,
+   "touchdown_speed_nominal_mm_s": 0.45,
+   "overtravel_mm": 0.3,
+   "touchdown_speed_measured_mm_s": 0.4498951063081069
+  },
+  {
+   "duration_s": 2.624999999999905,
+   "axial_max_N": 0.25493206975130633,
+   "radial_max_N": 0.005658855994324834,
+   "axial_end_N": 0.007913521218396283,
+   "radial_end_N": 0.00015189956281345707,
+   "first_contact_s": 0.5619999999999659,
+   "features": [
+    "shoulder"
+   ],
+   "tracking_error_max_rad": 0.0014758014414939513,
+   "final_rel_pos_m": [
+    8.905317296914461e-07,
+    -2.0143483596857248e-05,
+    -3.7237413987312173e-06
+   ],
+   "lateral_max_inside_m": 3.828746108873238e-06,
+   "tilt_max_inside_deg": 0.05845969370702759,
+   "base_angle_max_rad": 0.0005060513939009082,
+   "momentum_drift_Nms": 4.228583413143841e-15,
+   "wheel_torque_peak_Nm": 0.004756963192345978,
+   "wheel_speed_peak_fraction": 0.03537040980067756,
+   "arm_torque_peak_Nm": 0.0049280249794448495,
+   "qp_deviation_max": 0.0,
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "case": "T 触底 1.00 mm/s",
+   "wall_seconds": 21.8,
+   "tilt_end_deg": 0.05793354371991278,
+   "contact_point_radius_end_mm": 20.003811220936576,
+   "ft_force_seen_minus_true_rms_N": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "ft_force_true_end_N": {
+    "A": 0.007912151141212862,
+    "B": 0.007917870841444533
+   },
+   "ft_force_true_max_N": {
+    "A": 0.10968281042457971,
+    "B": 0.1008802090152487
+   },
+   "wheel_speed_peak_rpm": 176.85204900338778,
+   "touchdown_speed_nominal_mm_s": 1.0,
+   "overtravel_mm": 0.3,
+   "touchdown_speed_measured_mm_s": 1.000431988223971
+  }
+ ]
+}

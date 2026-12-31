@@ -1,0 +1,713 @@
+{
+ "what": "S00→ST16 名义插装上四组约束的联合可行性（运动学滚动）",
+ "control_period_s": 0.01,
+ "frozen_assets_sha256": {
+  "B2_S29.xml": "fc36ccf09b3d0aabd9a5fde12ecc1669c9276134743eadb874670f2cbd7086e9",
+  "B2_S29_props.json": "c9ecc55fad5d89f8f6484c2792c33beffab471adac9c12bd41ff549a727ca015",
+  "REFERENCE_29.json": "d5884645a6343cfafb75a9318425a8e6bb04265f02014051f3e19cec69dcd8a9",
+  "JOINT_RANGES.csv": "7bcb3b56abb82a5fe2327ff8c252c6f600d62fe1492cb43151d9d9fce37ad773",
+  "POSES.csv": "54f678f2cab00e5e162a0c7baa62f08c670fe937455e57787deaf344e9c608a9",
+  "ACTUATOR_LIMITS.csv": "a974475b71663c4ab9f37e9cbf289aa3d3b4e14c7ef37154ac8d6d1813a27309",
+  "TRAJ_CYCLE1.csv": "bbfd731dd042813a1050cb8674a23b25fffc26133bf4b6ddf23f18d701ff5d17",
+  "TRAJ_CYCLE2.csv": "fad627d507439c7407c39acbc52abe91ba387aaeb81aeda003140336403cdf95"
+ },
+ "rows": [
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 3.035091555858571e-08,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 6.699880375276969e-09,
+   "lateral_deviation_max_m": 2.7189846992301153e-10,
+   "arm_momentum_peak_Nms": 0.003994398344036031,
+   "wheel_momentum_peak_Nms": 0.00338092190127099,
+   "wheel_torque_peak_Nm": 0.0002673990268038802,
+   "wheel_speed_peak_fraction": 0.06761345752396988,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.3552527156068805e-19
+   },
+   "case": "名义",
+   "duration_s": 40.0,
+   "mean_speed_mm_s": 1.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 2.2740352667582897e-07,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 5.028673546532756e-08,
+   "lateral_deviation_max_m": 2.188687274323848e-09,
+   "arm_momentum_peak_Nms": 0.00798879877973354,
+   "wheel_momentum_peak_Nms": 0.006762069061573561,
+   "wheel_torque_peak_Nm": 0.0010696231011357057,
+   "wheel_speed_peak_fraction": 0.13523141989673795,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 5.421010862427522e-19
+   },
+   "case": "名义",
+   "duration_s": 20.0,
+   "mean_speed_mm_s": 2.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 1.5837411586616668e-06,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 3.5168293452254663e-07,
+   "lateral_deviation_max_m": 1.752144707181698e-08,
+   "arm_momentum_peak_Nms": 0.01597764989311456,
+   "wheel_momentum_peak_Nms": 0.013525090887213919,
+   "wheel_torque_peak_Nm": 0.00427864121450277,
+   "wheel_speed_peak_fraction": 0.2704818936712767,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 2.168404344971009e-18
+   },
+   "case": "名义",
+   "duration_s": 10.0,
+   "mean_speed_mm_s": 4.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 2.8740121846837496e-06,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 6.397908597610736e-07,
+   "lateral_deviation_max_m": 3.404644380129165e-08,
+   "arm_momentum_peak_Nms": 0.01997212791246421,
+   "wheel_momentum_peak_Nms": 0.016907013340338638,
+   "wheel_torque_peak_Nm": 0.0066854835947419726,
+   "wheel_speed_peak_fraction": 0.3381153607583889,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 2.6020852139652106e-18
+   },
+   "case": "名义",
+   "duration_s": 8.0,
+   "mean_speed_mm_s": 5.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_torque": 0.22285714285714286
+   },
+   "tracking_error_max_rad": 4.062963689044352e-06,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 9.062547056135274e-07,
+   "lateral_deviation_max_m": 5.0531104701794905e-08,
+   "arm_momentum_peak_Nms": 0.02282540631302573,
+   "wheel_momentum_peak_Nms": 0.018871788560895286,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.37740797082113975,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 3.469446951953614e-18
+   },
+   "case": "名义",
+   "duration_s": 7.0,
+   "mean_speed_mm_s": 5.714285714285714,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_torque": 0.94
+   },
+   "tracking_error_max_rad": 0.02518549961306482,
+   "qp_deviation_max": 0.7910878169239751,
+   "final_rel_pos_error_m": 0.010575691586144688,
+   "lateral_deviation_max_m": 0.010472831171310834,
+   "arm_momentum_peak_Nms": 0.03889217784748719,
+   "wheel_momentum_peak_Nms": 0.024491232267262325,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.4897885668372598,
+   "joint_margin_min_rad": 0.033640555279521756,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 9.54097911787244e-16
+   },
+   "case": "名义",
+   "duration_s": 5.0,
+   "mean_speed_mm_s": 8.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_torque": 0.99
+   },
+   "tracking_error_max_rad": 0.07164296344263654,
+   "qp_deviation_max": 1.9476653699443802,
+   "final_rel_pos_error_m": 0.027232054112991122,
+   "lateral_deviation_max_m": 0.029565643599478955,
+   "arm_momentum_peak_Nms": 0.02647414298693038,
+   "wheel_momentum_peak_Nms": 0.015936980430847267,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.3187161315428037,
+   "joint_margin_min_rad": 0.012574714221729066,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 9.341485918135106e-15
+   },
+   "case": "名义",
+   "duration_s": 2.0,
+   "mean_speed_mm_s": 20.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "contact_speed": 0.63,
+    "joint_domain": 0.38,
+    "wheel_torque": 1.0
+   },
+   "tracking_error_max_rad": 0.09611648094061265,
+   "qp_deviation_max": 3.2259042755530856,
+   "final_rel_pos_error_m": 0.02961352298439429,
+   "lateral_deviation_max_m": 0.028335487636870993,
+   "arm_momentum_peak_Nms": 0.016936395628906326,
+   "wheel_momentum_peak_Nms": 0.007999999999999096,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.15998821504523797,
+   "joint_margin_min_rad": 0.008786541181125318,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 2.790476183456292e-14
+   },
+   "case": "名义",
+   "duration_s": 1.0,
+   "mean_speed_mm_s": 40.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 3.035091555858571e-08,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 6.699880375276969e-09,
+   "lateral_deviation_max_m": 2.7189846992301153e-10,
+   "arm_momentum_peak_Nms": 0.003994398344036031,
+   "wheel_momentum_peak_Nms": 0.023382395127911407,
+   "wheel_torque_peak_Nm": 0.00026739902522988126,
+   "wheel_speed_peak_fraction": 0.4676134574996797,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.3552527156068805e-19
+   },
+   "case": "最吃力的轮预载到屏障的 50 %",
+   "duration_s": 40.0,
+   "mean_speed_mm_s": 1.0,
+   "preload_of_barrier": 0.5,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_momentum": 0.19,
+    "wheel_torque": 0.942
+   },
+   "tracking_error_max_rad": 0.0207875700404605,
+   "qp_deviation_max": 0.6668899907288186,
+   "final_rel_pos_error_m": 0.008761464105016315,
+   "lateral_deviation_max_m": 0.008668448143036842,
+   "arm_momentum_peak_Nms": 0.03532254669295224,
+   "wheel_momentum_peak_Nms": 0.039991071542387194,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.7997625192267077,
+   "joint_margin_min_rad": 0.03437445482371099,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 5.134781488891349e-16
+   },
+   "case": "最吃力的轮预载到屏障的 50 %",
+   "duration_s": 5.0,
+   "mean_speed_mm_s": 8.0,
+   "preload_of_barrier": 0.5,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 3.035091555858571e-08,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 6.699880375276969e-09,
+   "lateral_deviation_max_m": 2.7189846992301153e-10,
+   "arm_momentum_peak_Nms": 0.003994398344036031,
+   "wheel_momentum_peak_Nms": 0.039383573709681215,
+   "wheel_torque_peak_Nm": 0.00026739902646916104,
+   "wheel_speed_peak_fraction": 0.7876134574893964,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.3552527156068805e-19
+   },
+   "case": "最吃力的轮预载到屏障的 90 %",
+   "duration_s": 40.0,
+   "mean_speed_mm_s": 1.0,
+   "preload_of_barrier": 0.9,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_momentum": 0.914,
+    "wheel_torque": 0.948
+   },
+   "tracking_error_max_rad": 0.03766982992471091,
+   "qp_deviation_max": 0.9662146282487453,
+   "final_rel_pos_error_m": 0.005894153424043866,
+   "lateral_deviation_max_m": 0.015999328944789015,
+   "arm_momentum_peak_Nms": 0.026968123406247546,
+   "wheel_momentum_peak_Nms": 0.04000294645560765,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.7999999999979526,
+   "joint_margin_min_rad": 0.03566398812208199,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.556046957951196e-15
+   },
+   "case": "最吃力的轮预载到屏障的 90 %",
+   "duration_s": 5.0,
+   "mean_speed_mm_s": 8.0,
+   "preload_of_barrier": 0.9,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_momentum": 0.40225
+   },
+   "tracking_error_max_rad": 3.035091555858571e-08,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 6.699880375276969e-09,
+   "lateral_deviation_max_m": 2.7189846992301153e-10,
+   "arm_momentum_peak_Nms": 0.003994398344036031,
+   "wheel_momentum_peak_Nms": 0.04000294645570999,
+   "wheel_torque_peak_Nm": 0.0005339816875898907,
+   "wheel_speed_peak_fraction": 0.799999999999999,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.6263032587282567e-19
+   },
+   "case": "最吃力的轮预载到屏障的 99 %",
+   "duration_s": 40.0,
+   "mean_speed_mm_s": 1.0,
+   "preload_of_barrier": 0.99,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_momentum": 0.99,
+    "wheel_torque": 0.952
+   },
+   "tracking_error_max_rad": 0.047807977336452034,
+   "qp_deviation_max": 1.2209663074901151,
+   "final_rel_pos_error_m": 0.011872912416343633,
+   "lateral_deviation_max_m": 0.02020841907820879,
+   "arm_momentum_peak_Nms": 0.0239781977088938,
+   "wheel_momentum_peak_Nms": 0.040002946455706644,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.7999999999999322,
+   "joint_margin_min_rad": 0.03359979574322691,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 2.2560078805078376e-15
+   },
+   "case": "最吃力的轮预载到屏障的 99 %",
+   "duration_s": 5.0,
+   "mean_speed_mm_s": 8.0,
+   "preload_of_barrier": 0.99,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 3.035091555858571e-08,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 6.699880375276969e-09,
+   "lateral_deviation_max_m": 2.7189846992301153e-10,
+   "arm_momentum_peak_Nms": 0.003994398344036031,
+   "wheel_momentum_peak_Nms": 0.00338092190127099,
+   "wheel_torque_peak_Nm": 0.0002673990268038802,
+   "wheel_speed_peak_fraction": 0.06761345752396988,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.3552527156068805e-19
+   },
+   "case": "满速力矩降到一半（k_fs 0.5）",
+   "duration_s": 40.0,
+   "mean_speed_mm_s": 1.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {
+    "k_fullspeed": 0.5
+   },
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 3.035091555858571e-08,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 6.699880375276969e-09,
+   "lateral_deviation_max_m": 2.7189846992301153e-10,
+   "arm_momentum_peak_Nms": 0.003994398344036031,
+   "wheel_momentum_peak_Nms": 0.0033809219005720924,
+   "wheel_torque_peak_Nm": 0.00026739902485062224,
+   "wheel_speed_peak_fraction": 0.08236078051281032,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.0842021724855044e-19
+   },
+   "case": "转子惯量取下限",
+   "duration_s": 40.0,
+   "mean_speed_mm_s": 1.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {
+    "J_w": 7.84e-05
+   },
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_torque": 0.944
+   },
+   "tracking_error_max_rad": 0.026630982612463217,
+   "qp_deviation_max": 0.8908395501229441,
+   "final_rel_pos_error_m": 0.011200992600064567,
+   "lateral_deviation_max_m": 0.01107067981649864,
+   "arm_momentum_peak_Nms": 0.037419196684344465,
+   "wheel_momentum_peak_Nms": 0.02346036747691589,
+   "wheel_torque_peak_Nm": 0.0079264528146801,
+   "wheel_speed_peak_fraction": 0.46917278961719383,
+   "joint_margin_min_rad": 0.03328762903132565,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 8.916478666520788e-16
+   },
+   "case": "满速力矩降到一半（k_fs 0.5）",
+   "duration_s": 5.0,
+   "mean_speed_mm_s": 8.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {
+    "k_fullspeed": 0.5
+   },
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_torque": 0.94
+   },
+   "tracking_error_max_rad": 0.02518549959463645,
+   "qp_deviation_max": 0.7910878163278166,
+   "final_rel_pos_error_m": 0.010575691578555438,
+   "lateral_deviation_max_m": 0.010472831163767942,
+   "arm_momentum_peak_Nms": 0.03889217784547064,
+   "wheel_momentum_peak_Nms": 0.024491232268026908,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.5966174506941143,
+   "joint_margin_min_rad": 0.033640555283953044,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 6.938893903907228e-16
+   },
+   "case": "转子惯量取下限",
+   "duration_s": 5.0,
+   "mean_speed_mm_s": 8.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {
+    "J_w": 7.84e-05
+   },
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_torque": 0.99
+   },
+   "tracking_error_max_rad": 0.07252305045021767,
+   "qp_deviation_max": 1.968223354474797,
+   "final_rel_pos_error_m": 0.02784678791428456,
+   "lateral_deviation_max_m": 0.029921991424980702,
+   "arm_momentum_peak_Nms": 0.024622254379047897,
+   "wheel_momentum_peak_Nms": 0.014737431696870721,
+   "wheel_torque_peak_Nm": 0.007998208168134787,
+   "wheel_speed_peak_fraction": 0.29472692394171573,
+   "joint_margin_min_rad": 0.01178381588896793,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.0153336504892252e-14
+   },
+   "case": "满速力矩降到一半（k_fs 0.5）",
+   "duration_s": 2.0,
+   "mean_speed_mm_s": 20.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {
+    "k_fullspeed": 0.5
+   },
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "wheel_torque": 0.99
+   },
+   "tracking_error_max_rad": 0.07164296344265175,
+   "qp_deviation_max": 1.9476653698877076,
+   "final_rel_pos_error_m": 0.027232054112289735,
+   "lateral_deviation_max_m": 0.029565643598990023,
+   "arm_momentum_peak_Nms": 0.026474142993685366,
+   "wheel_momentum_peak_Nms": 0.015936980430847337,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.3882320224787996,
+   "joint_margin_min_rad": 0.012574714222052807,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.0798653637955624e-14
+   },
+   "case": "转子惯量取下限",
+   "duration_s": 2.0,
+   "mean_speed_mm_s": 20.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {
+    "J_w": 7.84e-05
+   },
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 3.035091555858571e-08,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 6.699880375276969e-09,
+   "lateral_deviation_max_m": 2.7189846992301153e-10,
+   "arm_momentum_peak_Nms": 0.003994398344036031,
+   "wheel_momentum_peak_Nms": 0.00338092190127099,
+   "wheel_torque_peak_Nm": 0.0002673990268038802,
+   "wheel_speed_peak_fraction": 0.06761345752396988,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.3552527156068805e-19
+   },
+   "case": "线束范围再收 1.0°",
+   "duration_s": 40.0,
+   "mean_speed_mm_s": 1.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 1.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 3.035091555858571e-08,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 6.699880375276969e-09,
+   "lateral_deviation_max_m": 2.7189846992301153e-10,
+   "arm_momentum_peak_Nms": 0.003994398344036031,
+   "wheel_momentum_peak_Nms": 0.00338092190127099,
+   "wheel_torque_peak_Nm": 0.0002673990268038802,
+   "wheel_speed_peak_fraction": 0.06761345752396988,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.3552527156068805e-19
+   },
+   "case": "线束范围再收 2.0°",
+   "duration_s": 40.0,
+   "mean_speed_mm_s": 1.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 2.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "joint_domain": 1.0,
+    "wheel_torque": 0.019
+   },
+   "tracking_error_max_rad": 0.007969243177775809,
+   "qp_deviation_max": 0.25430656412695696,
+   "final_rel_pos_error_m": 0.002478352318932896,
+   "lateral_deviation_max_m": 0.0024222287652824197,
+   "arm_momentum_peak_Nms": 0.005766083522732454,
+   "wheel_momentum_peak_Nms": 0.005091524309905493,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.1018229857751636,
+   "joint_margin_min_rad": 0.03566398812208199,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.960237527853792e-16
+   },
+   "case": "线束范围再收 2.5°",
+   "duration_s": 40.0,
+   "mean_speed_mm_s": 1.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 2.5,
+   "wheel": {},
+   "contact_stiffness_N_m": 200000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {},
+   "tracking_error_max_rad": 3.035091555858571e-08,
+   "qp_deviation_max": 0.0,
+   "final_rel_pos_error_m": 6.699880375276969e-09,
+   "lateral_deviation_max_m": 2.7189846992301153e-10,
+   "arm_momentum_peak_Nms": 0.003994398344036031,
+   "wheel_momentum_peak_Nms": 0.00338092190127099,
+   "wheel_torque_peak_Nm": 0.0002673990268038802,
+   "wheel_speed_peak_fraction": 0.06761345752396988,
+   "joint_margin_min_rad": 0.035663988122081935,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 1.3552527156068805e-19
+   },
+   "case": "接触刚度取 10 倍",
+   "duration_s": 40.0,
+   "mean_speed_mm_s": 1.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 2000000.0
+  },
+  {
+   "feasible_fraction": 1.0,
+   "active_fraction": {
+    "contact_speed": 0.058,
+    "wheel_torque": 0.94
+   },
+   "tracking_error_max_rad": 0.025185032886029135,
+   "qp_deviation_max": 0.7910717878726301,
+   "final_rel_pos_error_m": 0.010575497440786785,
+   "lateral_deviation_max_m": 0.010472639557581024,
+   "arm_momentum_peak_Nms": 0.03889241977538301,
+   "wheel_momentum_peak_Nms": 0.02449111205847643,
+   "wheel_torque_peak_Nm": 0.008,
+   "wheel_speed_peak_fraction": 0.4897861628386238,
+   "joint_margin_min_rad": 0.033640667247094636,
+   "slack_max": {
+    "wheel_momentum": 0.0,
+    "joint_domain": 0.0,
+    "contact_speed": 0.0,
+    "coupling": 8.951173136040325e-16
+   },
+   "case": "接触刚度取 10 倍",
+   "duration_s": 5.0,
+   "mean_speed_mm_s": 8.0,
+   "preload_of_barrier": 0.0,
+   "joint_margin_pad_deg": 0.0,
+   "wheel": {},
+   "contact_stiffness_N_m": 2000000.0
+  }
+ ]
+}

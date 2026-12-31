@@ -1,0 +1,469 @@
+{
+ "what": "销肩压在端面上、参考压过头时，基线按下发的加速度给飞轮力矩的后果",
+ "reference": {
+  "start_mm": -0.3,
+  "overtravel_mm": 1.0,
+  "move_s": 2.5,
+  "hold_s": 4.0
+ },
+ "control_period_s": 0.001,
+ "sim_step_s": 0.00025,
+ "frozen_assets_sha256": {
+  "B2_S29.xml": "fc36ccf09b3d0aabd9a5fde12ecc1669c9276134743eadb874670f2cbd7086e9",
+  "B2_S29_props.json": "c9ecc55fad5d89f8f6484c2792c33beffab471adac9c12bd41ff549a727ca015",
+  "REFERENCE_29.json": "d5884645a6343cfafb75a9318425a8e6bb04265f02014051f3e19cec69dcd8a9",
+  "JOINT_RANGES.csv": "7bcb3b56abb82a5fe2327ff8c252c6f600d62fe1492cb43151d9d9fce37ad773",
+  "POSES.csv": "54f678f2cab00e5e162a0c7baa62f08c670fe937455e57787deaf344e9c608a9",
+  "ACTUATOR_LIMITS.csv": "a974475b71663c4ab9f37e9cbf289aa3d3b4e14c7ef37154ac8d6d1813a27309",
+  "TRAJ_CYCLE1.csv": "bbfd731dd042813a1050cb8674a23b25fffc26133bf4b6ddf23f18d701ff5d17",
+  "TRAJ_CYCLE2.csv": "fad627d507439c7407c39acbc52abe91ba387aaeb81aeda003140336403cdf95"
+ },
+ "rows": [
+  {
+   "kp": 25.0,
+   "kd": 10.0,
+   "contact_ft": "off",
+   "wall_seconds": 115.8,
+   "windows": [
+    {
+     "from_s": 3.5,
+     "to_s": 4.5,
+     "commanded_acc_mean_norm_rad_s2": 0.21553852483124733,
+     "actual_acc_mean_norm_rad_s2": 8.640290546451835e-07,
+     "joint_error_mean_norm_rad": 0.00862138010987127,
+     "wheel_torque_mean_mNm": [
+      0.19099921144091828,
+      0.1948180756191778,
+      -0.30177464978955515,
+      0.048522039251553066
+     ],
+     "wheel_speed_change_rad_s": [
+      2.000008019384097,
+      2.040016360042138,
+      -3.1599597691419916,
+      0.5081055396519467
+     ],
+     "base_angle_deg": [
+      0.10737557702180389,
+      0.17684081911114222
+     ],
+     "axial_force_mean_N": 0.02638664006450896
+    },
+    {
+     "from_s": 4.5,
+     "to_s": 5.5,
+     "commanded_acc_mean_norm_rad_s2": 0.21554573548667905,
+     "actual_acc_mean_norm_rad_s2": 6.231039879145708e-07,
+     "joint_error_mean_norm_rad": 0.008621708990010751,
+     "wheel_torque_mean_mNm": [
+      0.196189280581532,
+      -0.4657214208962261,
+      -0.052816481372811995,
+      -0.18610806350418616
+     ],
+     "wheel_speed_change_rad_s": [
+      2.0543447828262322,
+      -4.876758639993952,
+      -0.5530617753741289,
+      -1.9488317650911746
+     ],
+     "base_angle_deg": [
+      0.17684081911114222,
+      0.24441768750133125
+     ],
+     "axial_force_mean_N": 0.02638495863117769
+    },
+    {
+     "from_s": 5.5,
+     "to_s": 6.5,
+     "commanded_acc_mean_norm_rad_s2": 0.21555271306001625,
+     "actual_acc_mean_norm_rad_s2": 5.638238614940555e-07,
+     "joint_error_mean_norm_rad": 0.008621997259351219,
+     "wheel_torque_mean_mNm": [
+      0.16131377589177376,
+      -0.8233262316789214,
+      0.12161227963568663,
+      -0.3120001871711668
+     ],
+     "wheel_speed_change_rad_s": [
+      1.6891483054455376,
+      -8.621382446953326,
+      1.2734230533293527,
+      -3.2671161050532938
+     ],
+     "base_angle_deg": [
+      0.24441768750133125,
+      0.30438948452469156
+     ],
+     "axial_force_mean_N": 0.026383424375945316
+    }
+   ],
+   "axial_max_N": 0.20553367639343612,
+   "mujoco_warnings": 0,
+   "active_fraction": {},
+   "feasible_fraction": 1.0,
+   "momentum_drift_Nms": 1.9663863876309263e-15,
+   "wheel_torque_peak_fraction": 0.4229204898359303,
+   "wheel_speed_peak_fraction": 0.12329227723831414
+  },
+  {
+   "kp": 25.0,
+   "kd": 10.0,
+   "contact_ft": "wheels",
+   "wall_seconds": 93.5,
+   "windows": [
+    {
+     "from_s": 3.5,
+     "to_s": 4.5,
+     "commanded_acc_mean_norm_rad_s2": 0.21553847853522906,
+     "actual_acc_mean_norm_rad_s2": 8.55787966917743e-07,
+     "joint_error_mean_norm_rad": 0.008621380111335498,
+     "wheel_torque_mean_mNm": [
+      -0.0001954544760565741,
+      0.0008460561003905058,
+      -0.00013005020605195755,
+      0.00030054050147213917
+     ],
+     "wheel_speed_change_rad_s": [
+      -0.002046639032921682,
+      0.008859388068468532,
+      -0.0013617863717351741,
+      0.003147114761293923
+     ],
+     "base_angle_deg": [
+      7.438429719311693e-05,
+      7.446045196108943e-05
+     ],
+     "axial_force_mean_N": 0.026386647026421742
+    },
+    {
+     "from_s": 4.5,
+     "to_s": 5.5,
+     "commanded_acc_mean_norm_rad_s2": 0.21554571258833283,
+     "actual_acc_mean_norm_rad_s2": 6.233176658201388e-07,
+     "joint_error_mean_norm_rad": 0.008621708056168865,
+     "wheel_torque_mean_mNm": [
+      -9.44202726651335e-05,
+      0.0004676189738086433,
+      -0.00010832837424235669,
+      0.00015292295453672535
+     ],
+     "wheel_speed_change_rad_s": [
+      -0.0009886894839868376,
+      0.0048966253434877816,
+      -0.0011343325745191146,
+      0.0016013406032083788
+     ],
+     "base_angle_deg": [
+      7.446045196108943e-05,
+      6.737721909837043e-05
+     ],
+     "axial_force_mean_N": 0.026384964991631676
+    },
+    {
+     "from_s": 5.5,
+     "to_s": 6.5,
+     "commanded_acc_mean_norm_rad_s2": 0.21555269257219214,
+     "actual_acc_mean_norm_rad_s2": 5.640241131036036e-07,
+     "joint_error_mean_norm_rad": 0.008621996405201301,
+     "wheel_torque_mean_mNm": [
+      -4.351675183355339e-05,
+      0.00020595075867501256,
+      -5.539370399694255e-05,
+      6.17997476614208e-05
+     ],
+     "wheel_speed_change_rad_s": [
+      -0.0004556687908801593,
+      0.002156592318486694,
+      -0.0005800425896306804,
+      0.000647140911270383
+     ],
+     "base_angle_deg": [
+      6.737721909837043e-05,
+      5.662274817783276e-05
+     ],
+     "axial_force_mean_N": 0.026383430207637774
+    }
+   ],
+   "axial_max_N": 0.21136738159414722,
+   "mujoco_warnings": 0,
+   "active_fraction": {
+    "wheel_torque": 0.0026153846153846153
+   },
+   "feasible_fraction": 1.0,
+   "momentum_drift_Nms": 3.695561966715614e-15,
+   "wheel_torque_peak_fraction": 1.0,
+   "wheel_speed_peak_fraction": 0.03175593386805199
+  },
+  {
+   "kp": 25.0,
+   "kd": 10.0,
+   "contact_ft": "full",
+   "wall_seconds": 79.2,
+   "windows": [
+    {
+     "from_s": 3.5,
+     "to_s": 4.5,
+     "commanded_acc_mean_norm_rad_s2": 9.561932809407109,
+     "actual_acc_mean_norm_rad_s2": 1.2594119590778423,
+     "joint_error_mean_norm_rad": 0.33750999007104776,
+     "wheel_torque_mean_mNm": [
+      5.29530989736739,
+      6.594316456358029,
+      7.999999999933086,
+      7.999999999999912
+     ],
+     "wheel_speed_change_rad_s": [
+      55.45042233015721,
+      69.0738814319738,
+      83.77697547280246,
+      83.78865168735673
+     ],
+     "base_angle_deg": [
+      0.08226310135279286,
+      1.0412259781811055
+     ],
+     "axial_force_mean_N": 8.871483768116885
+    },
+    {
+     "from_s": 4.5,
+     "to_s": 5.5,
+     "commanded_acc_mean_norm_rad_s2": 1.4342393211044475,
+     "actual_acc_mean_norm_rad_s2": 1.4333075112491345,
+     "joint_error_mean_norm_rad": 0.7416473667598756,
+     "wheel_torque_mean_mNm": [
+      7.9999999994553175,
+      0.9225500448613707,
+      7.999999999481111,
+      7.999999999836302
+     ],
+     "wheel_speed_change_rad_s": [
+      83.76875541486051,
+      9.65202239821404,
+      83.76695615657366,
+      83.76285372305873
+     ],
+     "base_angle_deg": [
+      1.0412259781811055,
+      1.9268390284121346
+     ],
+     "axial_force_mean_N": 0.0
+    },
+    {
+     "from_s": 5.5,
+     "to_s": 6.5,
+     "commanded_acc_mean_norm_rad_s2": 1.0852140880969303,
+     "actual_acc_mean_norm_rad_s2": 1.0893982311736496,
+     "joint_error_mean_norm_rad": 1.2339640322403032,
+     "wheel_torque_mean_mNm": [
+      7.999998234787459,
+      7.999998392584895,
+      7.999998875465831,
+      8.000000000000005
+     ],
+     "wheel_speed_change_rad_s": [
+      83.76877884675895,
+      83.76376212578404,
+      83.7670021778676,
+      83.7642582137758
+     ],
+     "base_angle_deg": [
+      1.9268390284121346,
+      2.414700741564048
+     ],
+     "axial_force_mean_N": 0.0
+    }
+   ],
+   "axial_max_N": 46.865487427015545,
+   "mujoco_warnings": 0,
+   "active_fraction": {
+    "contact_speed": 0.4596923076923077,
+    "joint_domain": 0.31215384615384617,
+    "wheel_torque": 0.5875384615384616
+   },
+   "feasible_fraction": 0.9276923076923077,
+   "momentum_drift_Nms": 1.0378308737272763e-09,
+   "wheel_torque_peak_fraction": 1.0,
+   "wheel_speed_peak_fraction": 0.6122557865230651
+  },
+  {
+   "kp": 400.0,
+   "kd": 40.0,
+   "contact_ft": "off",
+   "wall_seconds": 91.3,
+   "windows": [
+    {
+     "from_s": 3.5,
+     "to_s": 4.5,
+     "commanded_acc_mean_norm_rad_s2": 1.5337162213864193,
+     "actual_acc_mean_norm_rad_s2": 0.00010015806981191073,
+     "joint_error_mean_norm_rad": 0.00427242957298335,
+     "wheel_torque_mean_mNm": [
+      -3.4056360954930516,
+      8.000000000000005,
+      -6.313480513131067,
+      7.999999999999856
+     ],
+     "wheel_speed_change_rad_s": [
+      -35.6610279669364,
+      83.77170616504057,
+      -66.10983861281795,
+      83.77082320620639
+     ],
+     "base_angle_deg": [
+      0.4288831560385509,
+      0.7980584904535287
+     ],
+     "axial_force_mean_N": 0.18263909377015977
+    },
+    {
+     "from_s": 4.5,
+     "to_s": 5.5,
+     "commanded_acc_mean_norm_rad_s2": 1.9759475850020407,
+     "actual_acc_mean_norm_rad_s2": 0.0001690048402648251,
+     "joint_error_mean_norm_rad": 0.005106110729680801,
+     "wheel_torque_mean_mNm": [
+      -3.3298571274521467,
+      8.000000000000005,
+      -6.470923396236459,
+      7.99999999999994
+     ],
+     "wheel_speed_change_rad_s": [
+      -34.86752552400536,
+      83.77170262299137,
+      -67.75846443747355,
+      83.77081893710715
+     ],
+     "base_angle_deg": [
+      0.7980584904535287,
+      1.28612375354279
+     ],
+     "axial_force_mean_N": 0.23719023731062372
+    },
+    {
+     "from_s": 5.5,
+     "to_s": 6.5,
+     "commanded_acc_mean_norm_rad_s2": 2.1509483840569126,
+     "actual_acc_mean_norm_rad_s2": 0.0005846884923936557,
+     "joint_error_mean_norm_rad": 0.005606606821544117,
+     "wheel_torque_mean_mNm": [
+      -1.110495569288173,
+      2.788785905070325,
+      -3.4780163309549,
+      3.483379598978412
+     ],
+     "wheel_speed_change_rad_s": [
+      -11.628162847859784,
+      29.202766536957483,
+      -36.419104387490506,
+      36.475639587874184
+     ],
+     "base_angle_deg": [
+      1.28612375354279,
+      1.8733134322373557
+     ],
+     "axial_force_mean_N": 0.2589604806135827
+    }
+   ],
+   "axial_max_N": 0.2790286709891993,
+   "mujoco_warnings": 0,
+   "active_fraction": {
+    "wheel_momentum": 0.13046153846153846,
+    "wheel_torque": 0.7472307692307693
+   },
+   "feasible_fraction": 1.0,
+   "momentum_drift_Nms": 3.1758418783921616e-14,
+   "wheel_torque_peak_fraction": 1.0,
+   "wheel_speed_peak_fraction": 0.7995450640161488
+  },
+  {
+   "kp": 400.0,
+   "kd": 40.0,
+   "contact_ft": "wheels",
+   "wall_seconds": 75.3,
+   "windows": [
+    {
+     "from_s": 3.5,
+     "to_s": 4.5,
+     "commanded_acc_mean_norm_rad_s2": 3.4374355849421843,
+     "actual_acc_mean_norm_rad_s2": 7.66757262344698e-06,
+     "joint_error_mean_norm_rad": 0.00859355797376951,
+     "wheel_torque_mean_mNm": [
+      -0.00014385208328476017,
+      -0.0066976485568767015,
+      0.002642706574560002,
+      -0.0024241748840468065
+     ],
+     "wheel_speed_change_rad_s": [
+      -0.0015063505578506442,
+      -0.07013377803606458,
+      0.0276723506319832,
+      -0.025384808441987983
+     ],
+     "base_angle_deg": [
+      0.00041672828815306114,
+      0.00046048292750206567
+     ],
+     "axial_force_mean_N": 0.4198787673022317
+    },
+    {
+     "from_s": 4.5,
+     "to_s": 5.5,
+     "commanded_acc_mean_norm_rad_s2": 3.437500536166225,
+     "actual_acc_mean_norm_rad_s2": 2.4836775061142427e-06,
+     "joint_error_mean_norm_rad": 0.008593741660556684,
+     "wheel_torque_mean_mNm": [
+      8.027360316888369e-05,
+      -0.004167666991949868,
+      0.001536379467901461,
+      -0.0014728285739262757
+     ],
+     "wheel_speed_change_rad_s": [
+      0.0008405276641603732,
+      -0.04364131820239564,
+      0.01608776831352421,
+      -0.01542277057230479
+     ],
+     "base_angle_deg": [
+      0.00046048292750206567,
+      0.00044295649515953213
+     ],
+     "axial_force_mean_N": 0.4198632264313748
+    },
+    {
+     "from_s": 5.5,
+     "to_s": 6.5,
+     "commanded_acc_mean_norm_rad_s2": 3.4375200678324735,
+     "actual_acc_mean_norm_rad_s2": 9.095354176344427e-07,
+     "joint_error_mean_norm_rad": 0.008593797384321977,
+     "wheel_torque_mean_mNm": [
+      -2.0750292244443966e-05,
+      -0.002216169269030199,
+      0.0009114729665944236,
+      -0.0007652469482350959
+     ],
+     "wheel_speed_change_rad_s": [
+      -0.00021730677949349797,
+      -0.02320639857580009,
+      0.009544241603560544,
+      -0.008013312133273276
+     ],
+     "base_angle_deg": [
+      0.00044295649515953213,
+      0.0003897742008107922
+     ],
+     "axial_force_mean_N": 0.4198577971537445
+    }
+   ],
+   "axial_max_N": 0.42036130756766976,
+   "mujoco_warnings": 0,
+   "active_fraction": {
+    "wheel_torque": 0.002307692307692308
+   },
+   "feasible_fraction": 1.0,
+   "momentum_drift_Nms": 3.0339902167953244e-14,
+   "wheel_torque_peak_fraction": 1.0,
+   "wheel_speed_peak_fraction": 0.032053083955403176
+  }
+ ]
+}
