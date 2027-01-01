@@ -27,6 +27,16 @@ def raster(points, colors, width, height, *, batch=160_000):
         raise ValueError("Expected finite triangles and one opaque RGBA per face")
     depth = np.full(width * height, -np.inf)
     owner = np.full(width * height, -1, dtype=np.int64)
+    for pixel, k, z, _, _ in samples(points, width, height, batch):
+        np.maximum.at(depth, pixel, z)
+        front = depth[pixel] == z
+        np.maximum.at(owner, pixel[front], k[front])
+    palette = np.vstack([colors, [0., 0., 0., 0.]])
+    return np.rint(255 * np.clip(palette, 0, 1)).astype(np.uint8)[owner.reshape(height, width)]
+
+
+def samples(points, width, height, batch=160_000):
+    """Yield covered pixels, face indices, depths and two barycentric weights."""
     # Bound both the triangle metadata and the sample buffer. Even one large
     # projected panel can cover several batches.
     for first in range(0, len(points), 65_536):
@@ -52,29 +62,31 @@ def raster(points, colors, width, height, *, batch=160_000):
             pixel = (x + width * y)[inside]
             k = k[inside]
             z = a[k, 2] + s[inside] * u[k, 2] + t[inside] * v[k, 2]
-            np.maximum.at(depth, pixel, z)
-            front = depth[pixel] == z
-            np.maximum.at(owner, pixel[front], k[front] + first)
-    palette = np.vstack([colors, [0., 0., 0., 0.]])
-    return np.rint(255 * np.clip(palette, 0, 1)).astype(np.uint8)[owner.reshape(height, width)]
+            yield pixel, k + first, z, s[inside], t[inside]
+
+
+def axes(azimuth, elevation):
+    a, e = map(math.radians, (azimuth, elevation))
+    ca, sa, ce, se = math.cos(a), math.sin(a), math.cos(e), math.sin(e)
+    return np.array([[-sa, ca, 0], [-ca * se, -sa * se, ce], [ca * ce, sa * ce, se]])
+
+
+def framing(lo, hi, max_pixels):
+    span = hi - lo
+    if min(max_pixels) < 1 or not np.isfinite(span).all() or np.any(span <= 0):
+        raise ValueError("Degenerate view")
+    scale = min(np.asarray(max_pixels) / span)
+    w, h = np.maximum(np.ceil(span * scale).astype(int), 1)
+    return w, h, scale, (hi + lo) / 2
 
 
 def orthographic(triangles, colors, azimuth, elevation, max_pixels):
     """Return an equal-scale RGBA image, centre, and physical XY span."""
-    if not len(triangles) or min(max_pixels) < 1:
+    if not len(triangles):
         raise ValueError("Empty view")
-    a, e = map(math.radians, (azimuth, elevation))
-    ca, sa, ce, se = math.cos(a), math.sin(a), math.cos(e), math.sin(e)
-    axes = np.array([[-sa, ca, 0], [-ca * se, -sa * se, ce], [ca * ce, sa * ce, se]])
-    xyz = np.asarray(triangles) @ axes.T
+    xyz = np.asarray(triangles) @ axes(azimuth, elevation).T
     xy = xyz[:, :, :2]
-    lo, hi = xy.min((0, 1)), xy.max((0, 1))
-    span = hi - lo
-    if not np.isfinite(span).all() or np.any(span <= 0):
-        raise ValueError("Degenerate view")
-    scale = min(np.asarray(max_pixels) / span)
-    w, h = np.maximum(np.ceil(span * scale).astype(int), 1)
-    center = (hi + lo) / 2
+    w, h, scale, center = framing(xy.min((0, 1)), xy.max((0, 1)), max_pixels)
     xy -= center
     xy *= scale
     xy += [w / 2, h / 2]
