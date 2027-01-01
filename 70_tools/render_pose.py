@@ -7,11 +7,11 @@ from xml.etree import ElementTree
 
 import numpy as np
 from matplotlib import pyplot as plt
-from matplotlib.collections import PolyCollection
 
 import replay
 from kinematics.arm_chain import compose, origin, read_chains, vector
-from visualization.mesh import decimate_vertex_cluster, face_colors, load_mesh, transform_vf
+from visualization.depth import orthographic
+from visualization.mesh import face_colors, load_mesh, transform_vf
 from visualization.video import check_nonblank
 
 
@@ -36,8 +36,9 @@ def scene(root, frame):
             geometry = load_mesh(path)
             if ref.sha256(path) != digest:
                 raise ValueError(f"Mesh changed during read: {path.name}")
-            vertices, faces = decimate_vertex_cluster(
-                geometry, 65000 if name == "CUBE_R2" else 10500)
+            # These are already simplified display assets. A second spatial
+            # clustering pass can merge unrelated thin sheets or remove trim.
+            vertices, faces = geometry
             scale = vector(mesh.get("scale", "1 1 1").split())
             vertices, faces = transform_vf(vertices * scale, faces, compose(poses[name], origin(visual)))
             color = "#b2c4d3" if name == "CUBE_R2" else (
@@ -47,20 +48,15 @@ def scene(root, frame):
         raise ValueError("Incomplete visual set")
 
 
-def project(ax, triangles, colors, azimuth, elevation):
-    """Parallel projection, in metres. Depth sort is for display only."""
-    a, e = map(math.radians, (azimuth, elevation))
-    ca, sa, ce, se = math.cos(a), math.sin(a), math.cos(e), math.sin(e)
-    axes = np.array([[-sa, ca, 0], [-ca*se, -sa*se, ce], [ca*ce, sa*ce, se]])
-    xyz = triangles @ axes.T
-    order = np.argsort(xyz[:, :, 2].mean(axis=1))
-    ax.add_collection(PolyCollection(xyz[order, :, :2], facecolors=colors[order],
-                                     edgecolors="none", antialiased=False))
-    extent = xyz[:, :, :2].reshape(-1, 2)
-    lo, hi = extent.min(axis=0), extent.max(axis=0)
+def project(ax, triangles, colors, azimuth, elevation, pixels=(3080, 940)):
+    """Parallel projection in metres with per-sample occlusion."""
+    rgba, center, span = orthographic(triangles, colors, azimuth, elevation, pixels)
+    lo, hi = center - span / 2, center + span / 2
+    ax.imshow(rgba, extent=(lo[0], hi[0], lo[1], hi[1]), origin="lower",
+              interpolation="hanning")
     ax.set_aspect("equal", adjustable="box")
     ax.set_axis_off()
-    return (hi + lo) / 2, (hi - lo) * 1.06
+    return center, span * 1.06
 
 
 def fit(ax, center, span):
@@ -87,7 +83,7 @@ def plot(root, cycle, stage, metric):
         x = .05 + .46*i
         ax = fig.add_axes([x, .135, .44, .31])
         selected = groups == "arm_" + side
-        center, width = project(ax, triangles[selected], colors[selected], -27, 32)
+        center, width = project(ax, triangles[selected], colors[selected], -27, 32, (1620, 1020))
         views.append((ax, center, width))
         fig.text(x+.22, .464, f"Arm {side}", color=("#285ea8", "#a44b08")[i],
                  ha="center", weight="bold", fontsize=12)
