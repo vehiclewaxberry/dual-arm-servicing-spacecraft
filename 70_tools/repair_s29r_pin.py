@@ -226,7 +226,7 @@ def validate(source, repaired):
             require(gap < 2e-6, "Endpoint gap")
 
 
-def exchange(source, pin, path):
+def exchange(source, pin, path, verify=validate):
     writer = STEPControl_Writer()
     settings = {"write.step.schema": "AP214IS", "write.surfacecurve.mode": "1",
                 "write.precision.mode": "2", "write.precision.val": "1e-6"}
@@ -243,13 +243,20 @@ def exchange(source, pin, path):
     require(reader.ReadFile(str(path)) == IFSelect_RetDone and reader.TransferRoots() > 0,
             "STEP read failed")
     imported, = children(reader.OneShape(), TopAbs_SOLID)
-    validate(source, imported)
+    verify(source, imported)
     return imported
 
 
 def replace(assembly, old, fixed, path):
+    replace_many(assembly, {PIN_INDEX: (old, fixed, validate)}, path)
+
+
+def replace_many(assembly, edits, path):
+    """Verify every solid after writing, including the untouched inventory."""
+    require(edits and all(i in range(65695) for i in edits), "Invalid solid index")
     change = BRepTools_ReShape()
-    change.Replace(old, fixed)
+    for old, fixed, _ in edits.values():
+        change.Replace(old, fixed)
     result = change.Apply(assembly, TopAbs_SOLID)
     BinTools.Write_s(result, str(path))
     output = read(str(path))
@@ -257,8 +264,10 @@ def replace(assembly, old, fixed, path):
     for i, (a, b) in enumerate(zip(children(assembly, TopAbs_SOLID),
                                    children(output, TopAbs_SOLID), strict=True)):
         count += 1
-        if i == PIN_INDEX:
-            validate(a, b)
+        if i in edits:
+            old, _, verify = edits[i]
+            require(old.IsSame(a), f"Unexpected solid at index {i}")
+            verify(a, b)
         else:
             # Reading a location may normalize a unit vector. Compare against
             # an unchanged control with the very same binary round trip.
