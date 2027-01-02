@@ -1,10 +1,12 @@
 """独立锁翼回归。运行 python -B test_assembly.py -v，不生成原版 data/。"""
+import importlib.util
 import unittest
 import numpy as np
 
 from setup_case import baseline
 
 
+@unittest.skipUnless(importlib.util.find_spec('pychrono'), 'optional PyChrono dependency')
 class RigidTreeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

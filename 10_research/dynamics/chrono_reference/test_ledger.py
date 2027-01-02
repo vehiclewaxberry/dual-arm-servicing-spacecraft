@@ -1,4 +1,5 @@
 """动量和壳弹性能独立回归。运行 python -B test_ledger.py -v。"""
+import importlib.util
 import unittest
 
 import numpy as np
@@ -7,6 +8,7 @@ from ledger import Ledger
 from setup_case import baseline
 
 
+@unittest.skipUnless(importlib.util.find_spec('pychrono'), 'optional PyChrono dependency')
 class LedgerTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

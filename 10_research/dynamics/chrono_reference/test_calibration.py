@@ -1,12 +1,13 @@
 """反标后的单段扭转、完整双翼独立网格静力验证。"""
+import importlib.util
 import unittest
 
 import numpy as np
 
-from calibration import calibrate, compliance
 from setup_case import baseline
 
 
+@unittest.skipUnless(importlib.util.find_spec('pychrono'), 'optional PyChrono dependency')
 class CalibrationTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -15,6 +16,7 @@ class CalibrationTest(unittest.TestCase):
         cls.addClassCleanup(cls.context.__exit__, None, None, None)
 
     def test_framed_segment_compliance(self):
+        from calibration import calibrate, compliance
         from solar_wing import wing_data
 
         for case in ('LOW', 'NOMINAL', 'HIGH'):
@@ -31,6 +33,7 @@ class CalibrationTest(unittest.TestCase):
     def test_both_wings_on_different_mesh(self):
         import pychrono as ch
         from solar_wing import wing_data
+        from calibration import calibrate
         from wings import Wings
 
         spec, roots = wing_data()

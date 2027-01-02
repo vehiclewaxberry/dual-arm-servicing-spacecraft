@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import importlib.util
 import unittest
 
 import numpy as np
@@ -23,6 +24,7 @@ class PairedRuns(unittest.TestCase):
             with self.assertRaises(ValueError):
                 Case(**changes).times()
 
+    @unittest.skipUnless(importlib.util.find_spec('pychrono'), 'optional PyChrono dependency')
     def test_free_response(self):
         with baseline() as hashes, TemporaryDirectory() as parent:
             cfg = Case(duration=.02)
@@ -48,6 +50,7 @@ class PairedRuns(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compare(a, b)
 
+    @unittest.skipUnless(importlib.util.find_spec('pychrono'), 'optional PyChrono dependency')
     def test_no_drive(self):
         with baseline():
             a, _ = simulate(Case(duration=.01, torque=0., stride=1))
