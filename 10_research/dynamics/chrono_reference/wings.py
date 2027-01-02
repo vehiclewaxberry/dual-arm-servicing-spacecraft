@@ -34,8 +34,10 @@ def split_interfaces(baseline, spec, roots, frame_mass):
     return m, c, I
 
 
-def make_panel(system, root, side, length, width, thickness, mass, EI, ns, nc, nu, gxy=None):
+def make_panel(system, root, side, length, width, thickness, mass, EI, ns, nc, nu, gxy=None, beta=0.):
     """匹配段质量与面外 EI。可指定壳面内剪切模量 gxy。两翼局部轴均为 +Y、+Z、+X。"""
+    if not np.isfinite(beta) or beta < 0:
+        raise ValueError('壳阻尼系数须为有限非负值')
     mesh = fea.ChMesh()
     young = 12 * EI / (width * thickness**3)
     rho = mass/(length*width*thickness)
@@ -65,7 +67,7 @@ def make_panel(system, root, side, length, width, thickness, mass, EI, ns, nc, n
             shell.SetNodes(*(nodes[q] for q in ids))
             shell.SetDimensions(length/ns, width/nc)
             shell.AddLayer(thickness, 0., material)
-            shell.SetAlphaDamp(0.)
+            shell.SetAlphaDamp(beta)
             mesh.AddElement(shell)
     system.Add(mesh)
     return dict(nodes=nodes, quads=np.asarray(quads), length=length, width=width,
@@ -79,7 +81,10 @@ def rotation(body):
 
 
 class Wings:
-    def __init__(self, system, base, spec, roots, ns=2, nc=2, nu=.3, frame_mass=1e-7, gxy=None):
+    def __init__(self, system, base, spec, roots, ns=2, nc=2, nu=.3, frame_mass=1e-7,
+                 gxy=None, beta=0., yoke_nc=None):
+        if yoke_nc is not None and (type(yoke_nc) is not int or yoke_nc < 1):
+            raise ValueError('连接架弦向网格数须为正整数')
         self.system, self.roots = system, roots
         self.ns, self.nc = ns, nc
         self.mass = frame_mass
@@ -95,11 +100,12 @@ class Wings:
             inner = base
             origin = root.copy()
             for i, length in enumerate(spec['lengths']):
+                chord_cells = yoke_nc if i == 0 and yoke_nc is not None else nc
                 p = make_panel(system, origin, side, length, spec['chords'][i],
-                               spec['thicks'][i], spec['masses'][i], spec['EI'][i], ns,nc,nu,
-                               None if gxy is None else gxy[i])
+                               spec['thicks'][i], spec['masses'][i], spec['EI'][i], ns,chord_cells,nu,
+                               None if gxy is None else gxy[i], beta)
                 self.panels.append(p)
-                row = np.arange((ns+1)*(nc+1)).reshape(ns+1,nc+1)[::side]
+                row = np.arange((ns+1)*(chord_cells+1)).reshape(ns+1,chord_cells+1)[::side]
                 p['rows'] = row
                 outer = self.edge(origin, [p['nodes'][j] for j in row[0]])
                 frame = ch.ChFramed(V(*origin), ch.ChQuaterniond(1,0,0,0))
