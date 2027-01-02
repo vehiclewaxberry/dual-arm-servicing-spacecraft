@@ -1,0 +1,182 @@
+"""SVC00 双臂自由漂浮对照。两个求解器各自推进，不交换力、状态或轨迹。"""
+from dataclasses import asdict, dataclass
+import json
+from pathlib import Path
+import numpy as np
+
+
+@dataclass(frozen=True)
+class Case:
+    steps: int = 2000                 # 每秒的步数
+    duration: float = 1.
+    ns: int = 4                      # 每段展向网格数
+    nc: int = 2                      # 弦向网格数
+    case: str = 'NOMINAL'
+    tier: str = 'PREDICTED'
+    lock: bool = True                # 只锁定四个夹指
+    rigid: bool = False              # 锁翼时直接用未拆翼的 21 刚体参数
+    torque: float = .05
+    frame_mass: float = 1e-7
+    nu: float = .3
+    calibrated: bool = False         # 固定 8×4 网格按段 GJ 标定剪切模量
+    tol: float = 5e-5
+    stride: int = 2
+
+    def times(self):
+        if any(type(x) != int or x < 1 for x in (self.steps,self.stride,self.ns,self.nc)):
+            raise ValueError('网格数、每秒步数与输出间隔须为正整数')
+        if not (0 < self.duration <= 1 and 0 < self.frame_mass <= 1e-4
+                and 0 <= self.nu < .5 and 0 < self.tol <= 1e-4 and np.isfinite(self.torque)):
+            raise ValueError('试验参数不在支持范围内')
+        if self.calibrated and (self.rigid or self.nu != 0.):
+            raise ValueError('标定工况使用柔性翼且要求 nu=0')
+        n = round(self.duration*self.steps)
+        if not n or n % self.stride or abs(n/self.steps-self.duration)>1e-12:
+            raise ValueError('时长须容纳整数个步长与采样间隔')
+        return np.arange(n+1,dtype=float)/self.steps
+
+
+def chrono_version(ch):
+    for parent in Path(ch.__file__).resolve().parents:
+        for path in (parent/'conda-meta').glob('pychrono-*.json'):
+            p = json.loads(path.read_text(encoding='utf-8'))
+            if p.get('name')=='pychrono' and Path(ch.__file__).resolve().relative_to(parent).as_posix() in [
+                    f.replace(chr(92),'/') for f in p.get('files',[])]:
+                return p['version']
+    return str(getattr(ch,'CHRONO_VERSION',getattr(ch,'__version__','unknown')))
+
+
+def start(system, bodies, panels, tol):
+    """首步使用约束一致的加速度；撤销 DoAssembly 的速度扰动。"""
+    import pychrono as ch
+    stepper = ch.ChTimestepperHHT(system)
+    stepper.SetAlpha(0.)
+    stepper.SetAbsTolerances(tol)
+    stepper.SetMaxIters(30)
+    stepper.SetStepControl(False)
+    stepper.AcceptTerminatedStep(False)
+    system.SetTimestepper(stepper)
+    system.Setup()
+    if system.DoAssembly(ch.ACCELERATION) != ch.ExitFlag_SUCCESS:
+        raise RuntimeError('初始加速度装配失败')
+    for body in bodies:
+        body.SetPosDt(ch.ChVector3d())
+        body.SetAngVelParent(ch.ChVector3d())
+    for p in panels:
+        for node in p['nodes']:
+            node.SetPosDt(ch.ChVector3d())
+            node.SetSlope1Dt(ch.ChVector3d())
+    system.Update()
+    return stepper
+
+
+def stations(spec, roots, states, w, phi):
+    """由原求解器模态恢复得到与 wing_scene.csv 一致的站点，单位 m。"""
+    from rotations import from_quat
+    s = np.r_[0., np.cumsum(np.repeat(spec['lengths']/4,4))]
+    z = np.r_[spec['chords'][0],np.repeat(spec['chords'],4)]
+    z = np.array([-.5,.5])[:,None]*z
+    sign = np.array([-1.,1.])[:,None,None]
+    points = np.broadcast_to(roots[:,None,None,:],(len(states),2,2,17,3)).copy()
+    points[...,0] += w[:,:,None,:] + sign*z*phi[:,:,None,:]
+    points[...,1] += sign*s
+    points[...,2] += z
+    rot = np.array([from_quat(y[3:7]) for y in states])
+    return np.einsum('nij,nabcj->nabci',rot,points)+states[:,None,None,None,:3]
+
+
+def reference(config, native=False):
+    from wing_dynamics import prepare, initial, march, totals, recover, limits
+    from solar_wing import wing_data
+    from parameters import service
+    times = config.times()
+    spec, roots = wing_data(config.case,config.tier)
+    m,c,I,A,f,zeta,S,H = prepare(config.case, config.tier)
+    if not config.rigid and max(f)/config.steps > 1/3:
+        raise ValueError('参考 RK4 步长不满足最高保留模态频率限制')
+    tau = np.zeros(16)
+    tau[0] = config.torque
+    z = zeta if native else 0.
+    full = march(initial(f),times,lambda t,y:tau,m,c,I,A,f,z,config.lock,config.rigid)
+    limits(full,S,H)
+    Y = full[::config.stride]
+    w, _, phi, h = recover(Y,S,H)
+    ids = np.r_[0, np.arange(6,S.shape[1]+1,6)-1]  # 各段 12 单元，取 4 等分
+    nodes = stations(spec,roots,Y,w[:,:,ids],phi[:,:,ids])
+    obs = list(zip(*(totals(y,m,c,I,A,f) for y in Y)))
+    center,P,L,T,V,tcp = map(np.array,obs)
+    return dict(y=Y[:,:45],nodes=nodes,w=w[:,:,-1],phi=phi[:,:,-1],hinge=h,tcp=tcp,
+                com=center,P=P,H=L,T=T,V=V,dissipation=Y[:,-1],
+                work=config.torque*(Y[:,7]-service[0]))
+
+
+def simulate(config):
+    import pychrono as ch
+    import assembly
+    from wings import Wings, split_interfaces
+    from ledger import Ledger
+    from solar_wing import wing_data
+    from parameters import load_mass, service
+    from wing_dynamics import prepare
+    times = config.times()
+    version = chrono_version(ch)
+    if version not in ('10.0.0','unknown'):
+        raise RuntimeError('本模块已验证的 Chrono 版本为 10.0.0，检测到 '+version)
+    system = ch.ChSystemSMC()
+    system.SetGravitationalAcceleration(ch.ChVector3d())
+    system.SetNumThreads(1)
+    system.SetSolver(ch.ChSolverSparseLU())
+    spec, roots = wing_data(config.case, config.tier)
+    raw = load_mass(config.tier)
+    mass = raw if config.rigid else split_interfaces(
+        prepare(config.case,config.tier)[:3],spec,roots,config.frame_mass)
+    rig = assembly.build(system,*mass,torque=config.torque,lock=config.lock)
+    gxy = None
+    if config.calibrated:
+        from calibration import calibrate
+        gxy = calibrate(spec)
+    wings = None if config.rigid else Wings(system,rig.bodies[0],spec,roots,
+                                           config.ns,config.nc,config.nu,config.frame_mass,gxy)
+    bodies = rig.bodies + (wings.edges if wings else [])
+    panels = wings.panels if wings else []
+    ledger = Ledger(bodies,panels)
+    stepper = start(system,bodies,panels,config.tol)
+    step_dt = 1./config.steps
+    max_iter = 0
+    rows = []
+    for i,t in enumerate(times):
+        if i:
+            try:
+                system.DoStepDynamics(step_dt)
+            except RuntimeError as e:
+                raise RuntimeError(f'Chrono 第 {i} 步失败，未生成对照结果') from e
+            max_iter = max(max_iter, stepper.GetNumStepIterations())
+            if stepper.GetNumTerminated() or abs(system.GetChTime()-t)>1e-10:
+                raise ArithmeticError(f'第 {i} 步未收敛或时间异常')
+        state = rig.state()
+        if not np.isfinite(state).all():
+            raise ArithmeticError('刚体状态无效')
+        if i % config.stride:
+            continue
+        r = ledger.measure()
+        if wings:
+            r.update(wings.observe(state), nodes=wings.scene(), closure=wings.closure())
+        else:
+            r.update(w=np.zeros(2),phi=np.zeros(2),hinge=np.zeros((2,4)),
+                     V_hinge=0.,closure=(0.,0.))
+        r.update(y=state,tcp=rig.tcp(),work=config.torque*(state[7]-service[0]),
+                 V=r['V_shell']+r['V_hinge'],dissipation=0.)
+        rows.append(r)
+    data = {k:np.asarray([r[k] for r in rows]) for k in rows[0]}
+    if not wings:
+        zeros = np.zeros((len(rows),2,17))
+        data['nodes'] = stations(spec,roots,data['y'],zeros,zeros)
+    if not all(np.isfinite(v).all() for v in data.values()):
+        raise ArithmeticError('存在无效观测值')
+    np.testing.assert_allclose(data['mass'],raw[0].sum(),rtol=0,atol=1e-10)
+    meta = dict(chrono=version, config=asdict(config), steps=len(times)-1, max_iterations=max_iter,
+                shell_count=sum(len(p['quads']) for p in panels), mass_kg=ledger.mass,
+                nonconverged_steps=int(stepper.GetNumTerminated()), samples=len(rows))
+    if gxy is not None:
+        meta.update(gxy_Pa=gxy.tolist(), calibration_mesh=[8, 4])
+    return data,meta
