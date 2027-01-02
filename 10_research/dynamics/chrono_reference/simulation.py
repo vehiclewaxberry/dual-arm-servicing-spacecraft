@@ -110,15 +110,15 @@ def reference(config, native=False):
                 work=config.torque*(Y[:,7]-service[0]))
 
 
-def simulate(config):
+def _assemble(config, decay_beta, gxy, yoke_nc):
+    """时域和切线模态共用装配、约束及一致初始化。"""
     import pychrono as ch
     import assembly
     from wings import Wings, split_interfaces
-    from ledger import Ledger
     from solar_wing import wing_data
-    from parameters import load_mass, service
+    from parameters import load_mass, index
     from wing_dynamics import prepare
-    times = config.times()
+    config.times()
     version = chrono_version(ch)
     if version not in ('10.0.0','unknown'):
         raise RuntimeError('本模块已验证的 Chrono 版本为 10.0.0，检测到 '+version)
@@ -131,19 +131,58 @@ def simulate(config):
     mass = raw if config.rigid else split_interfaces(
         prepare(config.case,config.tier)[:3],spec,roots,config.frame_mass)
     rig = assembly.build(system,*mass,torque=config.torque,lock=config.lock)
-    gxy = None
-    if config.calibrated:
+    motor = None
+    if decay_beta is not None:
+        from decay_drive import install, RELEASE
+        if not (np.isfinite(decay_beta) and decay_beta >= 0. and config.calibrated
+                and config.duration > RELEASE and config.steps % (20*config.stride) == 0):
+            raise ValueError('衰减工况要求非负阻尼、标定柔性翼及可采样的撤载时刻')
+        motor = next(link for j, link in enumerate(rig.links, 1) if index[j] == 0 and
+                     isinstance(link, ch.ChLinkMotorRotationTorque))
+        install(motor, config)
+    if config.calibrated and gxy is None:
         from calibration import calibrate
         gxy = calibrate(spec)
     wings = None if config.rigid else Wings(system,rig.bodies[0],spec,roots,
-                                           config.ns,config.nc,config.nu,config.frame_mass,gxy)
+                                           config.ns,config.nc,config.nu,config.frame_mass,gxy,
+                                           0. if decay_beta is None else decay_beta, yoke_nc)
     bodies = rig.bodies + (wings.edges if wings else [])
     panels = wings.panels if wings else []
-    ledger = Ledger(bodies,panels)
     stepper = start(system,bodies,panels,config.tol)
+    return system, rig, wings, stepper, motor, version, gxy, raw[0].sum()
+
+
+def assemble_decay(config, beta, gxy, yoke_nc=None):
+    """从与非线性算例相同的零初态导出切线矩阵所需对象。"""
+    return _assemble(config, beta, gxy, yoke_nc)[:3]
+
+
+def simulate(config, *, decay_beta=None, calibration_mesh=(8, 4), yoke_nc=None):
+    """默认沿用恒力矩、无阻尼试验。显式传入壳阻尼系数（秒）才切换到脉冲试验。"""
+    from parameters import service
+    from ledger import Ledger
+    times = config.times()
+    gxy = None
+    if decay_beta is not None:
+        from decay_drive import RELEASE, pulse
+        from calibration import calibrate
+        from solar_wing import wing_data
+        gxy = calibrate(wing_data(config.case, config.tier)[0], *calibration_mesh)
+    elif calibration_mesh != (8, 4) or yoke_nc is not None:
+        raise ValueError('独立标定网格和连接架细化仅用于衰减试验')
+    system, rig, wings, stepper, motor, version, gxy, mass = _assemble(
+        config, decay_beta, gxy, yoke_nc)
+    bodies = rig.bodies + (wings.edges if wings else [])
+    panels = wings.panels if wings else []
+    ledger = Ledger(bodies, panels)
+    # 局部加密时复用切线分解，迭代不充分时由 HHT 刷新，步长和收敛判据不变。
+    reuse = yoke_nc is not None and yoke_nc != config.nc
+    if reuse:
+        stepper.SetJacobianUpdateMethod(stepper.JacobianUpdate_AUTOMATIC)
     step_dt = 1./config.steps
     max_iter = 0
     rows = []
+    work, last_tau, last_q = 0., 0., service[0]
     for i,t in enumerate(times):
         if i:
             try:
@@ -156,6 +195,12 @@ def simulate(config):
         state = rig.state()
         if not np.isfinite(state).all():
             raise ArithmeticError('刚体状态无效')
+        if decay_beta is not None:
+            tau = motor.GetMotorTorque()
+            if not np.isfinite(tau) or abs(tau-pulse(t, config.torque)) > 1e-12:
+                raise ArithmeticError(f'第 {i} 步 A1 实测力矩与输入不一致')
+            work += .5*(tau+last_tau)*(state[7]-last_q)
+            last_q, last_tau = state[7], tau
         if i % config.stride:
             continue
         r = ledger.measure()
@@ -164,19 +209,28 @@ def simulate(config):
         else:
             r.update(w=np.zeros(2),phi=np.zeros(2),hinge=np.zeros((2,4)),
                      V_hinge=0.,closure=(0.,0.))
-        r.update(y=state,tcp=rig.tcp(),work=config.torque*(state[7]-service[0]),
-                 V=r['V_shell']+r['V_hinge'],dissipation=0.)
+        r.update(y=state, tcp=rig.tcp(), V=r['V_shell']+r['V_hinge'])
+        if decay_beta is None:
+            r.update(work=config.torque*(state[7]-service[0]), dissipation=0.)
+        else:
+            # 壳耗散未独立积分，不能用机械能差代替。
+            r.update(work=work, t=t, tau=tau)
         rows.append(r)
     data = {k:np.asarray([r[k] for r in rows]) for k in rows[0]}
     if not wings:
+        from solar_wing import wing_data
+        spec, roots = wing_data(config.case, config.tier)
         zeros = np.zeros((len(rows),2,17))
         data['nodes'] = stations(spec,roots,data['y'],zeros,zeros)
     if not all(np.isfinite(v).all() for v in data.values()):
         raise ArithmeticError('存在无效观测值')
-    np.testing.assert_allclose(data['mass'],raw[0].sum(),rtol=0,atol=1e-10)
+    np.testing.assert_allclose(data['mass'],mass,rtol=0,atol=1e-10)
     meta = dict(chrono=version, config=asdict(config), steps=len(times)-1, max_iterations=max_iter,
                 shell_count=sum(len(p['quads']) for p in panels), mass_kg=ledger.mass,
                 nonconverged_steps=int(stepper.GetNumTerminated()), samples=len(rows))
     if gxy is not None:
-        meta.update(gxy_Pa=gxy.tolist(), calibration_mesh=[8, 4])
+        meta.update(gxy_Pa=gxy.tolist(), calibration_mesh=list(calibration_mesh))
+    if decay_beta is not None:
+        meta.update(beta_s=decay_beta, release_s=RELEASE, yoke_nc=yoke_nc or config.nc,
+                    jacobian='automatic' if reuse else 'every_step')
     return data,meta
