@@ -4,6 +4,10 @@
 
 模型沿用 [Lang-boo 的候选方案 229c3e62](https://github.com/Lang-boo/Space-Embodied-Robot-Complete/commit/229c3e625948eec64225c1c0ed2b49d003d79414) 中自由漂浮刚体与 ANCF 壳在同一 Chrono 系统内求解、MuJoCo 只回放的思路。这里按 S29-R 重新实现，未引入其旧整星参数、简化机械臂、演示轨迹或外部代码依赖。原解析模型和壳模型共享输入、初始正解与质量分拆约定，推进方程彼此独立。
 
+## 扭转自由衰减与网格研究
+
+[撤载试验、网格收敛记录与限制](DECAY.md) 使用独立入口 `decay.py`。它对 A1 施加 50 ms 双向内力矩脉冲，随后比较原表阻尼的 4B2T、零阻尼对照与 Chrono 壳的自由响应。常规 `compare.py` 仍使用原有的恒力矩与无阻尼壳。切线模态复核 `torsion_modes.py` 另需 SciPy。
+
 ## 运行
 
 以下为 Linux x86-64、Python 3.11 的环境示例。使用 conda-forge 的 [Project Chrono](https://github.com/projectchrono/chrono/tree/10.0.0) 绑定。原求解器无需安装下列额外依赖。MuJoCo 仅用于回放及其测试。
