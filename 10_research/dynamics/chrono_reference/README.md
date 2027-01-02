@@ -8,6 +8,8 @@
 
 [撤载试验、网格收敛记录与限制](DECAY.md) 使用独立入口 `decay.py`。它对 A1 施加 50 ms 双向内力矩脉冲，随后比较原表阻尼的 4B2T、零阻尼对照与 Chrono 壳的自由响应。常规 `compare.py` 仍使用原有的恒力矩与无阻尼壳。切线模态复核 `torsion_modes.py` 另需 SciPy。
 
+局部加密 16 格和 20 格的非线性自由段扭角对原梁分别相差 2.18% 和 4.13%。16 格处存在网格与材料标定误差抵消。阻尼仅匹配第一扭转频带，弯曲阻尼仍有明显差异。Chrono 用于独立研究与交叉验证，原 4B2T 继续作为主求解器。
+
 ## 运行
 
 以下为 Linux x86-64、Python 3.11 的环境示例。使用 conda-forge 的 [Project Chrono](https://github.com/projectchrono/chrono/tree/10.0.0) 绑定。原求解器无需安装下列额外依赖。MuJoCo 仅用于回放及其测试。

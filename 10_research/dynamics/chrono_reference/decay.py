@@ -21,7 +21,7 @@ PLANS = {
     **{f'grid{n}': (n, 2000, False, True) for n in (4, 8, 12, 16, 20)},
     'half': (8, 4000, False, True),
     'root_dt': (8, 2000, True, True),
-    **{f'root{n}': (n, 4000, True, True) for n in (8, 12, 16)},
+    **{f'root{n}': (n, 4000, True, True) for n in (8, 12, 16, 20)},
 }
 
 
