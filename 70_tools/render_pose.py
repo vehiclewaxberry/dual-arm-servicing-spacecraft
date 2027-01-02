@@ -7,22 +7,27 @@ from xml.etree import ElementTree
 
 import numpy as np
 from matplotlib import pyplot as plt
-from matplotlib.collections import PolyCollection
 
 import replay
 from kinematics.arm_chain import compose, origin, read_chains, vector
-from visualization.mesh import decimate_vertex_cluster, face_colors, load_mesh, transform_vf
+from visualization.depth import orthographic
+from visualization.mesh import face_colors, load_mesh, transform_vf
 from visualization.video import check_nonblank
 
 
-def scene(root, frame):
-    """Yield transformed display meshes. Read only the 20 inventoried mesh files."""
-    source = root / replay.MODEL
+def link_poses(source, frame):
     poses = {}
     for k, chain in enumerate(read_chains(source)):
         angles = [math.radians(x) for x in frame["angles"][k*6:k*6+6]]
         fingers = [x / 1000 for x in frame["fingers"][k*2:k*2+2]]
         poses.update(chain.link_poses(angles, fingers))
+    return poses
+
+
+def scene(root, frame):
+    """Yield transformed display meshes. Read only the 20 inventoried mesh files."""
+    source = root / replay.MODEL
+    poses = link_poses(source, frame)
     ref = replay.reference()
     allowed = {entry["path"]: entry["sha256"]
                for entry in json.loads(ref.MANIFEST.read_bytes())["files"]
@@ -36,8 +41,9 @@ def scene(root, frame):
             geometry = load_mesh(path)
             if ref.sha256(path) != digest:
                 raise ValueError(f"Mesh changed during read: {path.name}")
-            vertices, faces = decimate_vertex_cluster(
-                geometry, 65000 if name == "CUBE_R2" else 10500)
+            # These are already simplified display assets. A second spatial
+            # clustering pass can merge unrelated thin sheets or remove trim.
+            vertices, faces = geometry
             scale = vector(mesh.get("scale", "1 1 1").split())
             vertices, faces = transform_vf(vertices * scale, faces, compose(poses[name], origin(visual)))
             color = "#b2c4d3" if name == "CUBE_R2" else (
@@ -47,20 +53,19 @@ def scene(root, frame):
         raise ValueError("Incomplete visual set")
 
 
-def project(ax, triangles, colors, azimuth, elevation):
-    """Parallel projection, in metres. Depth sort is for display only."""
-    a, e = map(math.radians, (azimuth, elevation))
-    ca, sa, ce, se = math.cos(a), math.sin(a), math.cos(e), math.sin(e)
-    axes = np.array([[-sa, ca, 0], [-ca*se, -sa*se, ce], [ca*ce, sa*ce, se]])
-    xyz = triangles @ axes.T
-    order = np.argsort(xyz[:, :, 2].mean(axis=1))
-    ax.add_collection(PolyCollection(xyz[order, :, :2], facecolors=colors[order],
-                                     edgecolors="none", antialiased=False))
-    extent = xyz[:, :, :2].reshape(-1, 2)
-    lo, hi = extent.min(axis=0), extent.max(axis=0)
+def project(ax, triangles, colors, azimuth, elevation, pixels=(3080, 940)):
+    """Parallel projection in metres with per-sample occlusion."""
+    return display(ax, orthographic(triangles, colors, azimuth, elevation, pixels))
+
+
+def display(ax, projection):
+    rgba, center, span = projection
+    lo, hi = center - span / 2, center + span / 2
+    ax.imshow(rgba, extent=(lo[0], hi[0], lo[1], hi[1]), origin="lower",
+              interpolation="hanning")
     ax.set_aspect("equal", adjustable="box")
     ax.set_axis_off()
-    return (hi + lo) / 2, (hi - lo) * 1.06
+    return center, span * 1.06
 
 
 def fit(ax, center, span):
@@ -68,26 +73,35 @@ def fit(ax, center, span):
         limit(c - w/2, c + w/2)
 
 
-def plot(root, cycle, stage, metric):
+def plot(root, cycle, stage, metric, surface_pack=None):
     run = replay.inspect(root)["cycles"][cycle - 1]
     event = run["stages"][stage]
     line = event["row"][metric + "_csv_line"]
     frame = event["frames"][line]
-    triangles, colors, groups = [], [], []
-    for name, v, f, color in scene(root, frame):
-        triangles.append(v[f])
-        colors.append(face_colors(v, f, color, light=(.75, -.35, .85), shade=(.42, 1.0)))
-        groups.append(np.full(len(f), name[:5]))
-    triangles, colors, groups = map(np.concatenate, (triangles, colors, groups))
+    if surface_pack is not None:
+        from visualization.surfaces import render
+        projections = render(surface_pack, link_poses(root / replay.MODEL, frame))
+    else:
+        triangles, colors, groups = [], [], []
+        for name, v, f, color in scene(root, frame):
+            triangles.append(v[f])
+            colors.append(face_colors(v, f, color, light=(.75, -.35, .85), shade=(.42, 1.0)))
+            groups.append(np.full(len(f), name[:5]))
+        triangles, colors, groups = map(np.concatenate, (triangles, colors, groups))
     fig = plt.figure(figsize=(9, 7.4), dpi=120, facecolor="white")
     overview = fig.add_axes([.05, .525, .90, .335])
-    fit(overview, *project(overview, triangles, colors, -19, 26))
+    whole = (display(overview, projections["all"]) if surface_pack is not None
+             else project(overview, triangles, colors, -19, 26))
+    fit(overview, *whole)
     views = []
     for i, side in enumerate("AB"):
         x = .05 + .46*i
         ax = fig.add_axes([x, .135, .44, .31])
-        selected = groups == "arm_" + side
-        center, width = project(ax, triangles[selected], colors[selected], -27, 32)
+        if surface_pack is not None:
+            center, width = display(ax, projections["arm_" + side])
+        else:
+            selected = groups == "arm_" + side
+            center, width = project(ax, triangles[selected], colors[selected], -27, 32, (1620, 1020))
         views.append((ax, center, width))
         fig.text(x+.22, .464, f"Arm {side}", color=("#285ea8", "#a44b08")[i],
                  ha="center", weight="bold", fontsize=12)
@@ -105,7 +119,9 @@ def plot(root, cycle, stage, metric):
     fig.text(.945, .898, f"t = {frame['t']:.6f} s", ha="right", color="#43596b")
     fig.text(.055, .067, f"{run['source']}   /   line {line}   /   body frame   /   arm views at equal scale",
              color="#43596b", fontsize=9)
-    fig.text(.055, .027, "Simplified visual meshes only. No workpieces or collision evaluation.",
+    caption = ("CAD surfaces, O01 fixed items and engineering colors. No collision evaluation."
+               if surface_pack is not None else "Simplified visual meshes only. No workpieces or collision evaluation.")
+    fig.text(.055, .027, caption,
              color="#536879", fontsize=9)
     return fig
 
@@ -118,14 +134,17 @@ def main():
     parser.add_argument("--metric", choices=("identity", "cycle_start", "speed", "margin"),
                         default="identity")
     parser.add_argument("--png", type=Path, required=True, help="New PNG path outside input tree")
+    parser.add_argument("--surface-pack", type=Path, help="External S29-R O01 exterior-verified or exterior-full directory")
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
+    pack = args.surface_pack.resolve(strict=True) if args.surface_pack else None
     target = args.png.resolve()
-    if target.is_relative_to(root) or target.suffix.lower() != ".png" or args.png.is_symlink():
+    if (target.is_relative_to(root) or (pack and target.is_relative_to(pack)) or
+            target.suffix.lower() != ".png" or args.png.is_symlink()):
         parser.error("Choose a new PNG outside the input tree")
     if target.exists():
         raise FileExistsError(target)
-    fig = plot(root, args.cycle, args.stage, args.metric)
+    fig = plot(root, args.cycle, args.stage, args.metric, pack)
     try:
         if not check_nonblank(fig)[0]:
             raise ValueError("The output figure has too little contrast")
