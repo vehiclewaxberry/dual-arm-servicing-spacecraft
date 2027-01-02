@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import numpy as np
 
+from decay_drive import RELEASE
+
 
 @dataclass(frozen=True)
 class Case:
@@ -23,9 +25,12 @@ class Case:
     stride: int = 2
 
     def times(self):
+        return self._time_grid(1.)
+
+    def _time_grid(self, limit):
         if any(type(x) != int or x < 1 for x in (self.steps,self.stride,self.ns,self.nc)):
             raise ValueError('网格数、每秒步数与输出间隔须为正整数')
-        if not (0 < self.duration <= 1 and 0 < self.frame_mass <= 1e-4
+        if not (0 < self.duration <= limit and 0 < self.frame_mass <= 1e-4
                 and 0 <= self.nu < .5 and 0 < self.tol <= 1e-4 and np.isfinite(self.torque)):
             raise ValueError('试验参数不在支持范围内')
         if self.calibrated and (self.rigid or self.nu != 0.):
@@ -110,7 +115,8 @@ def reference(config, native=False):
                 work=config.torque*(Y[:,7]-service[0]))
 
 
-def _assemble(config, decay_beta, gxy, yoke_nc):
+def _assemble(config, decay_beta, gxy, yoke_nc, *, release=RELEASE, hinge_damping=None,
+              consistent_eas=False):
     """时域和切线模态共用装配、约束及一致初始化。"""
     import pychrono as ch
     import assembly
@@ -133,19 +139,26 @@ def _assemble(config, decay_beta, gxy, yoke_nc):
     rig = assembly.build(system,*mass,torque=config.torque,lock=config.lock)
     motor = None
     if decay_beta is not None:
-        from decay_drive import install, RELEASE
-        if not (np.isfinite(decay_beta) and decay_beta >= 0. and config.calibrated
-                and config.duration > RELEASE and config.steps % (20*config.stride) == 0):
+        from decay_drive import install
+        coeff = np.asarray(decay_beta, dtype=float)
+        if not (coeff.shape in ((), (4,)) and np.isfinite(coeff).all() and np.min(coeff) >= 0.
+                and config.calibrated
+                and 0 < release < config.duration
+                and np.any(config.times()[::config.stride] == release)):
             raise ValueError('衰减工况要求非负阻尼、标定柔性翼及可采样的撤载时刻')
         motor = next(link for j, link in enumerate(rig.links, 1) if index[j] == 0 and
                      isinstance(link, ch.ChLinkMotorRotationTorque))
-        install(motor, config)
+        install(motor, config, release)
     if config.calibrated and gxy is None:
         from calibration import calibrate
         gxy = calibrate(spec)
     wings = None if config.rigid else Wings(system,rig.bodies[0],spec,roots,
                                            config.ns,config.nc,config.nu,config.frame_mass,gxy,
-                                           0. if decay_beta is None else decay_beta, yoke_nc)
+                                           0. if decay_beta is None else decay_beta, yoke_nc,
+                                           consistent_eas)
+    if hinge_damping is not None:
+        from hinge_load import mount
+        mount(wings, hinge_damping)
     bodies = rig.bodies + (wings.edges if wings else [])
     panels = wings.panels if wings else []
     stepper = start(system,bodies,panels,config.tol)

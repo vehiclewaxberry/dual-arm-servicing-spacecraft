@@ -63,7 +63,10 @@ class _Cells:
         self.Md = self.Mp * (h**2/12)[:, None, None]
 
     def strain_energy(self, p, d):
-        """Green strains at 2×2×2 Gauss points, including ANS and condensed EAS.
+        return self.elastic_form(*self.strains(p, d))
+
+    def strains(self, p, d):
+        """Green strains at 2×2×2 Gauss points, including ANS. EAS is condensed in elastic_form.
 
         Formulation reference: Project Chrono 10.0.0, src/chrono/fea/
         ChElementShellANCF_3423.cpp (ShellANCF_Force, CalcStrainANSbilinearShell,
@@ -85,6 +88,13 @@ class _Cells:
         xz = _dot(px, (d[:, [0, 3]] + d[:, [1, 2]])/2) @ _V.T
         yz = _dot(py, (d[:, [0, 1]] + d[:, [3, 2]])/2) @ _U.T
 
+        return xx, yy, zz, xy, xz, yz
+
+    def current_strains(self):
+        state = np.array([(_xyz(n.GetPos()), _xyz(n.GetSlope1())) for n in self.nodes])
+        return self.strains(*state[self.q].transpose(2, 0, 1, 3))
+
+    def elastic_form(self, xx, yy, zz, xy, xz, yz, *, weight=None):
         # Five enhanced strain amplitudes minimize the integrated energy.
         # With constant Jacobian their stationarity equations are diagonal
         # by Gauss orthogonality: xx:X, yy:Y, xy:X/Y, zz:Z.
@@ -94,10 +104,11 @@ class _Cells:
             stress = 2*mu*normal + pressure
             return normal - (stress @ axis)[:, None]*axis/((lam+2*mu)*(axis@axis))
         xx, yy, zz = relax(xx, _X), relax(yy, _Y), relax(zz, _Z)
-        xy -= ((xy @ _X)[:, None]*_X + (xy @ _Y)[:, None]*_Y) / (_X@_X)
+        xy = xy - ((xy @ _X)[:, None]*_X + (xy @ _Y)[:, None]*_Y) / (_X@_X)
         density = (lam/2*(xx+yy+zz)**2 + mu*(xx**2+yy**2+zz**2)
                    + self.gxy/2*xy**2 + mu/2*(xz**2+yz**2))
-        return float(self.volume @ density.mean(axis=1))
+        volume = self.volume if weight is None else self.volume*weight
+        return float(volume @ density.mean(axis=1))
 
     def measure(self):
         state = np.array([(_xyz(n.GetPos()), _xyz(n.GetSlope1()),

@@ -34,7 +34,8 @@ def split_interfaces(baseline, spec, roots, frame_mass):
     return m, c, I
 
 
-def make_panel(system, root, side, length, width, thickness, mass, EI, ns, nc, nu, gxy=None, beta=0.):
+def make_panel(system, root, side, length, width, thickness, mass, EI, ns, nc, nu, gxy=None, beta=0.,
+               consistent_eas=False):
     """匹配段质量与面外 EI。可指定壳面内剪切模量 gxy。两翼局部轴均为 +Y、+Z、+X。"""
     if not np.isfinite(beta) or beta < 0:
         raise ValueError('壳阻尼系数须为有限非负值')
@@ -68,6 +69,10 @@ def make_panel(system, root, side, length, width, thickness, mass, EI, ns, nc, n
             shell.SetDimensions(length/ns, width/nc)
             shell.AddLayer(thickness, 0., material)
             shell.SetAlphaDamp(beta)
+            if consistent_eas:
+                if not hasattr(shell, 'SetConsistentEAS'):
+                    raise RuntimeError('当前 PyChrono 缺少 EAS 修复，按 RINGDOWN.md 在隔离环境构建')
+                shell.SetConsistentEAS(True)
             mesh.AddElement(shell)
     system.Add(mesh)
     return dict(nodes=nodes, quads=np.asarray(quads), length=length, width=width,
@@ -82,7 +87,7 @@ def rotation(body):
 
 class Wings:
     def __init__(self, system, base, spec, roots, ns=2, nc=2, nu=.3, frame_mass=1e-7,
-                 gxy=None, beta=0., yoke_nc=None):
+                 gxy=None, beta=0., yoke_nc=None, consistent_eas=False):
         if yoke_nc is not None and (type(yoke_nc) is not int or yoke_nc < 1):
             raise ValueError('连接架弦向网格数须为正整数')
         self.system, self.roots = system, roots
@@ -95,6 +100,7 @@ class Wings:
         system.Add(self.loads)
         self.span = sum(spec['lengths'])
         self.chord = spec['chords'][-1]
+        segment_beta = np.broadcast_to(np.asarray(beta, dtype=float), (4,))
         self.weights = np.r_[.5, np.ones(nc-1), .5]/nc
         for side, root in zip((-1, 1), roots):
             inner = base
@@ -103,7 +109,7 @@ class Wings:
                 chord_cells = yoke_nc if i == 0 and yoke_nc is not None else nc
                 p = make_panel(system, origin, side, length, spec['chords'][i],
                                spec['thicks'][i], spec['masses'][i], spec['EI'][i], ns,chord_cells,nu,
-                               None if gxy is None else gxy[i], beta)
+                               None if gxy is None else gxy[i], float(segment_beta[i]), consistent_eas)
                 self.panels.append(p)
                 row = np.arange((ns+1)*(chord_cells+1)).reshape(ns+1,chord_cells+1)[::side]
                 p['rows'] = row
@@ -136,12 +142,13 @@ class Wings:
             self.constraints.append((edge, node, xyz(node.GetPos())-origin))
         return edge
 
-    def observe(self, y):
+    def observe(self, y, *, include_chord=False):
         """实际翼尖中线、外展轴右手扭角及各段端部铰角，NY 在前。"""
         R = from_quat(y[3:7])
         def points(p):
             return np.array([xyz(p['nodes'][j].GetPos()) for j in p['rows'][-1]])
-        tips = (np.array([points(self.panels[i]) for i in (3,7)]) - y[:3]) @ R
+        line = np.array([points(self.panels[i]) for i in (3,7)])
+        tips = (line - y[:3]) @ R
         w = (self.weights @ tips[:,:,0].T) - self.roots[:,0]
         dz = tips[:,-1,:] - tips[:,0,:]
         phi = np.array([-1.,1.])*np.arctan2(dz[:,0], dz[:,2])
@@ -151,7 +158,10 @@ class Wings:
             angle = -side*np.arctan2(M[1,0],M[0,0])
             energy += .5*k*angle**2
             h.append(angle)
-        return dict(w=w, phi=phi, hinge=np.reshape(h,(2,4)), V_hinge=energy)
+        result = dict(w=w, phi=phi, hinge=np.reshape(h,(2,4)), V_hinge=energy)
+        if include_chord:
+            result['tip_line'] = line
+        return result
 
     def scene(self):
         """惯性系的 17 个站，使用相邻网格点线性插值，仅用于回放。"""

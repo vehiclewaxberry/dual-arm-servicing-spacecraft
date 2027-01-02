@@ -4,21 +4,21 @@ from math import pi, sin
 RELEASE = .05
 
 
-def pulse(t, amplitude):
+def pulse(t, amplitude, release=RELEASE):
     """A1 内力矩。起止处力矩、斜率均为零，净角冲量为零。"""
-    if 0. < t < RELEASE:
-        return amplitude*sin(2*pi*t/RELEASE)**3
+    if 0. < t < release:
+        return amplitude*sin(2*pi*t/release)**3
     return 0.
 
 
-def install(motor, config):
+def install(motor, config, release=RELEASE):
     """HHT α=0 在步端取样。半步点也与参考 RK4 的激励相同。"""
     import pychrono as ch
     curve = ch.ChFunctionInterp()
     curve.SetExtrapolate(False)
-    for i in range(round(RELEASE * config.steps)*2+1):
+    for i in range(round(release * config.steps)*2+1):
         t = i/(2*config.steps)
-        curve.AddPoint(t, pulse(t, config.torque))
+        curve.AddPoint(t, pulse(t, config.torque, release))
     motor.SetTorqueFunction(curve)
 
 

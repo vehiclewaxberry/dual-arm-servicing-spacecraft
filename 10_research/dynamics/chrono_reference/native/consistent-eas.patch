@@ -1,0 +1,89 @@
+--- a/src/chrono/fea/ChElementShellANCF_3423.h
++++ b/src/chrono/fea/ChElementShellANCF_3423.h
+@@ -160,6 +160,15 @@
+
+     /// Set the structural damping.
+     void SetAlphaDamp(double a) { m_Alpha = a; }
++
++    /// Opt in to fully updated EAS variables and a condensed velocity tangent.
++    /// Select before setup. The original 10.0.0 behaviour is the default.
++    void SetConsistentEAS(bool enable) { m_consistent_EAS = enable; }
++    bool GetConsistentEAS() const { return m_consistent_EAS; }
++
++    /// Maximum over layers on the last force evaluation (only in consistent mode).
++    double GetEASResidualBefore() const { return m_eas_before; }
++    double GetEASResidualAfter() const { return m_eas_after; }
+
+     /// Get the element length in the X direction.
+     double GetLengthX() const { return m_lenX; }
+@@ -405,6 +414,9 @@
+     ChMatrixNM<double, 8, 24> m_strainANS_D;            ///< ANS strain derivatives
+     std::vector<ChVectorN<double, 5>> m_alphaEAS;       ///< EAS parameters (5 per layer)
+     std::vector<ChMatrixNM<double, 5, 5>> m_KalphaEAS;  ///< EAS Jacobians (a 5x5 matrix per layer)
++    bool m_consistent_EAS = false;
++    double m_eas_before = 0;
++    double m_eas_after = 0;
+     static const double m_toleranceEAS;                 ///< tolerance for nonlinear EAS solver (on residual)
+     static const int m_maxIterationsEAS;                ///< maximum number of nonlinear EAS iterations
+
+--- a/src/chrono/fea/ChElementShellANCF_3423.cpp
++++ b/src/chrono/fea/ChElementShellANCF_3423.cpp
+@@ -20,7 +20,9 @@
+ //// - more use of Eigen expressions
+ //// - remove unnecessary initializations to zero
+
++#include <algorithm>
+ #include <cmath>
++#include <stdexcept>
+
+ #include "chrono/fea/ChElementShellANCF_3423.h"
+ #include "chrono/core/ChQuadrature.h"
+@@ -593,6 +595,8 @@
+     CalcStrainANSbilinearShell();
+
+     Fi.setZero();
++    if (m_consistent_EAS)
++        m_eas_before = m_eas_after = 0;
+
+     for (size_t kl = 0; kl < m_numLayers; kl++) {
+         ChVectorN<double, 24> Finternal;
+@@ -622,8 +626,22 @@
+
+             // Check convergence (residual check)
+             double norm_HE = HE.norm();
+-            if (norm_HE < m_toleranceEAS)
++            if (m_consistent_EAS) {
++                // At fixed nodal state HE is affine in alphaEAS. Always solve at
++                // least once, then recompute the force at the updated alphaEAS.
++                if (!std::isfinite(norm_HE))
++                    throw std::runtime_error("Non-finite ANCF 3423 EAS residual");
++                if (count == 0)
++                    m_eas_before = std::max(m_eas_before, norm_HE);
++                if (count > 0 && norm_HE < m_toleranceEAS) {
++                    m_eas_after = std::max(m_eas_after, norm_HE);
++                    break;
++                }
++                if (count + 1 == m_maxIterationsEAS)
++                    throw std::runtime_error("ANCF 3423 EAS solve did not converge");
++            } else if (norm_HE < m_toleranceEAS) {
+                 break;
++            }
+
+             // Calculate increment and update EAS parameters
+             ChVectorN<double, 5> sol = KALPHA.colPivHouseholderQr().solve(HE);
+@@ -1015,11 +1033,13 @@
+         KTE = Eigen::Map<ChMatrixNM<double, 24, 24>>(result.segment(0, 24 * 24).data(), 24, 24);
+         GDEPSP = Eigen::Map<ChMatrixNM<double, 5, 24>>(result.segment(576, 5 * 24).data(), 5, 24);
+
+-        // Include EAS contribution to the stiffness component (hence scaled by Kfactor)
++        // HE contains strain + m_Alpha * strain_rate. Condense both
++        // material tangents when the EAS parameters are always updated.
++        const double eas_factor = m_consistent_EAS ? Kfactor + Rfactor * m_Alpha : Kfactor;
+         // EAS = GDEPSP' * KalphaEAS_inv * GDEPSP
+         ChMatrixNM<double, 5, 5> KalphaEAS_inv = m_KalphaEAS[kl].inverse();
+-        m_JacobianMatrix += KTE - Kfactor * GDEPSP.transpose() * KalphaEAS_inv * GDEPSP;
++        m_JacobianMatrix += KTE - eas_factor * GDEPSP.transpose() * KalphaEAS_inv * GDEPSP;
+     }
+ }
+
+ // -----------------------------------------------------------------------------

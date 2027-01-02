@@ -1,5 +1,7 @@
 # S29-R 扭转自由衰减与网格收敛
 
+> 本页保留原版 Chrono 10.0.0 的 1 秒对照。后续单元修复、分区标定和长时非线性验证见 [RINGDOWN.md](RINGDOWN.md)。两组使用不同的耗散模型，数值不可直接替换。
+
 本研究基于 [810e0b9](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/tree/810e0b9d6fc2aa146a656f8501b4539367801d51)。保留 [coupled_solver](../coupled_solver) 的参数、积分和默认阻尼。Chrono 仍独立计算双臂、基座和双翼，不接收原求解器的时程。原有 [恒力矩试验](VALIDATION.md) 与本次脉冲试验的误差分母、频谱和时间窗不同。
 
 ## 结论与边界
